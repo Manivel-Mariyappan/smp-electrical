@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CATEGORIES } from '../../core/config/categories';
+import { CategoryService } from '../../core/services/category.service';
 import { ContentStore } from '../../core/services/content-store';
 import { ProductService } from '../../core/services/product.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -25,7 +25,7 @@ import { WhatsappButton } from '../../shared/whatsapp-button';
 
       <section class="numbers">
         <div>
-          <strong>{{ categories.length }}</strong>
+          <strong>{{ categoryCount() }}</strong>
           <span>product categories</span>
         </div>
         <div>
@@ -157,9 +157,10 @@ import { WhatsappButton } from '../../shared/whatsapp-button';
 export class About {
   private readonly store = inject(ContentStore);
   private readonly products = inject(ProductService);
+  private readonly categoryService = inject(CategoryService);
 
   readonly settings = this.store.settings;
-  readonly categories = CATEGORIES;
+  readonly categoryCount = computed(() => this.categoryService.all().length);
   readonly brandCount = computed(() => this.products.activeBrands().length);
   readonly productCount = computed(() => this.products.published().length);
   readonly message = computed(() =>

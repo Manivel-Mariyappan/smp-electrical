@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
-import { CATEGORIES, categoryIcon } from '../../core/config/categories';
+import { CategoryService } from '../../core/services/category.service';
 import { ContentStore } from '../../core/services/content-store';
 import { ProductService } from '../../core/services/product.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -27,8 +27,7 @@ export class Home {
   private readonly router = inject(Router);
 
   readonly settings = this.store.settings;
-  readonly categories = CATEGORIES;
-  readonly categoryIcon = categoryIcon;
+  readonly categories = inject(CategoryService);
   readonly assetUrl = assetUrl;
   readonly messages = enquiryMessages;
 
@@ -38,6 +37,12 @@ export class Home {
   readonly brands = this.products.activeBrands;
   readonly services = computed(() => this.settings()?.services ?? []);
   readonly productCount = computed(() => this.products.published().length);
+  // Featured categories, or the departments when none are featured. The last tile is "View all".
+  readonly homeCategories = computed(() => {
+    const featured = this.categories.featured();
+    const list = featured.length ? featured : this.categories.groups().map((g) => g.group);
+    return list.slice(0, 11);
+  });
 
   readonly fullAddress = computed(() => {
     const s = this.settings();

@@ -1,6 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { CATEGORIES, categoryBySlug } from '../../core/config/categories';
+import { CategoryService } from '../../core/services/category.service';
 import { ContentStore } from '../../core/services/content-store';
 import { ProductService, SortKey } from '../../core/services/product.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -37,7 +45,9 @@ export class Products {
   readonly stock = input<string>();
   readonly offers = input<string>();
 
-  readonly categories = CATEGORIES;
+  readonly categories = inject(CategoryService);
+  readonly categoryTerm = signal('');
+  readonly categoryGroups = computed(() => this.categories.search(this.categoryTerm()));
   readonly brands = this.productService.activeBrands;
   readonly priceRanges = PRICE_RANGES;
   readonly sorts: { key: SortKey; label: string }[] = [
@@ -48,7 +58,11 @@ export class Products {
     { key: 'name', label: 'Name (A to Z)' },
   ];
 
-  readonly current = computed(() => categoryBySlug(this.category()));
+  readonly current = computed(() => this.categories.bySlug(this.category()));
+  readonly parent = computed(() => {
+    const c = this.current();
+    return c ? this.categories.parentOf(c.slug) : undefined;
+  });
   readonly title = computed(() => {
     if (this.current()) return this.current()!.name;
     if (this.brand()) return `${this.brand()} products`;
@@ -89,9 +103,10 @@ export class Products {
     effect(() => {
       const c = this.current();
       seo.set({
-        title: c ? c.name : 'Products',
+        title: c ? c.metaTitle || c.name : 'Products',
         description: c
-          ? `${c.name} at SMP Electricals & Hardware: ${c.blurb.toLowerCase()}. Check prices and order on WhatsApp.`
+          ? c.metaDescription ||
+            `${c.name} at SMP Electricals & Hardware: ${c.description.toLowerCase()}. Check prices and order on WhatsApp.`
           : 'Browse wires, switches, lighting, fans, MCBs, plumbing, tools and hardware with prices.',
         path: '/products',
       });

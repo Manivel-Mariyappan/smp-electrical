@@ -1,31 +1,13 @@
 import { Injectable } from '@angular/core';
-import { CATEGORIES, categoryIcon } from '../../app/core/config/categories';
-import { AdminCategory, AdminUser, Enquiry } from './admin-models';
+import { AdminUser, Enquiry } from './admin-models';
 import { LocalCollection } from './local-collection';
 
 const now = () => new Date().toISOString();
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
-// Local data for the screens that don't have an API yet. Swap for HttpClient calls later.
+// Local data for the screens that don't have an API yet (users and enquiries). Swap for HttpClient calls later.
 @Injectable({ providedIn: 'root' })
 export class AdminDataService {
-  readonly categories = new LocalCollection<AdminCategory>('smp.admin.categories', () =>
-    CATEGORIES.map((c, i) => ({
-      id: `cat-${c.slug}`,
-      name: c.name,
-      slug: c.slug,
-      description: c.blurb,
-      image: categoryIcon(c.slug),
-      parentId: null,
-      displayOrder: i + 1,
-      active: true,
-      showInMenu: true,
-      metaTitle: `${c.name} | SMP Electricals`,
-      metaDescription: c.blurb,
-      updatedAt: now(),
-    })),
-  );
-
   readonly users = new LocalCollection<AdminUser>('smp.admin.users', () => [
     {
       id: 'usr-admin',

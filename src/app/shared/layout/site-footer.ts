@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CATEGORIES } from '../../core/config/categories';
+import { CategoryService } from '../../core/services/category.service';
 import { ContentStore } from '../../core/services/content-store';
 import { WhatsappService } from '../../core/services/whatsapp.service';
 import { Icon } from '../icons';
@@ -15,8 +15,10 @@ import { Icon } from '../icons';
 export class SiteFooter {
   private readonly store = inject(ContentStore);
   private readonly whatsapp = inject(WhatsappService);
+  private readonly categoryService = inject(CategoryService);
 
-  readonly categories = CATEGORIES;
+  // The footer lists only the first few featured categories; the rest are one click away.
+  readonly categories = computed(() => this.categoryService.featured().slice(0, 8));
   readonly year = new Date().getFullYear();
   readonly settings = this.store.settings;
   readonly whatsappHref = computed(() => this.whatsapp.generalLink());

@@ -1,0 +1,74 @@
+<div class="container page">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a routerLink="/">Home</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">All categories</span>
+  </nav>
+
+  <header class="head">
+    <div>
+      <h1>All categories</h1>
+      <p class="lead">
+        {{ categories.all().length }} categories in {{ categories.groups().length }} departments
+      </p>
+    </div>
+    <label class="find">
+      <app-icon name="search" [size]="18" />
+      <span class="visually-hidden">Find a category</span>
+      <input
+        #find
+        type="search"
+        placeholder="Find a category, e.g. pipes, MCB, locks"
+        (input)="term.set(find.value)"
+      />
+    </label>
+  </header>
+
+  @if (store.state() === 'loading') {
+    <div class="skeleton" style="height: 320px"></div>
+  } @else {
+    @if (visibleGroups().length > 1 && !term()) {
+      <nav class="jump" aria-label="Departments">
+        @for (g of visibleGroups(); track g.group.id) {
+          <a routerLink="/categories" [fragment]="g.group.slug">{{ g.group.name }}</a>
+        }
+      </nav>
+    }
+
+    @for (g of visibleGroups(); track g.group.id) {
+      <section class="dept" [id]="g.group.slug">
+        <div class="dept-head">
+          <h2>{{ g.group.name }}</h2>
+          <a class="link-arrow" routerLink="/products" [queryParams]="{ category: g.group.slug }">
+            View all {{ categories.count(g.group.slug) }} products
+          </a>
+        </div>
+        <div class="tiles">
+          @for (c of g.children.length ? g.children : [g.group]; track c.id) {
+            <a class="tile" routerLink="/products" [queryParams]="{ category: c.slug }">
+              <img [src]="categories.image(c)" alt="" width="56" height="56" loading="lazy" />
+              <span class="text">
+                <span class="name">{{ c.name }}</span>
+                <span class="meta">
+                  @if (categories.count(c.slug); as n) {
+                    {{ n }} {{ n === 1 ? 'product' : 'products' }}
+                  } @else {
+                    Ask for items
+                  }
+                </span>
+              </span>
+            </a>
+          }
+        </div>
+      </section>
+    } @empty {
+      <div class="state-box">
+        <h3>No category matches "{{ term() }}"</h3>
+        <p>Try another word, or search all products.</p>
+        <a class="btn btn-primary" routerLink="/products" [queryParams]="{ q: term() }">
+          Search products
+        </a>
+      </div>
+    }
+  }
+</div>

@@ -2,6 +2,14 @@
   <nav class="crumbs" aria-label="Breadcrumb">
     <a routerLink="/">Home</a>
     <span aria-hidden="true">›</span>
+    @if (current()) {
+      <a routerLink="/categories">Categories</a>
+      <span aria-hidden="true">›</span>
+    }
+    @if (parent(); as group) {
+      <a routerLink="/products" [queryParams]="{ category: group.slug }">{{ group.name }}</a>
+      <span aria-hidden="true">›</span>
+    }
     <span aria-current="page">{{ title() }}</span>
   </nav>
 
@@ -9,28 +17,81 @@
     <div>
       <h1>{{ title() }}</h1>
       <p class="lead">
-        {{ current()?.blurb ?? 'Electrical, plumbing, tools and hardware with prices.' }}
+        {{ current()?.description || 'Electrical, plumbing, tools and hardware with prices.' }}
       </p>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Filters">
-      <section>
+      <section class="cat-filter">
         <h2>Category</h2>
-        <div class="options">
-          <button type="button" [class.on]="!category()" (click)="setFilter({ category: null })">
-            All categories
-          </button>
-          @for (c of categories; track c.slug) {
-            <button
-              type="button"
-              [class.on]="category() === c.slug"
-              (click)="setFilter({ category: c.slug })"
-            >
-              {{ c.name }}
+
+        <!-- Phones and tablets: one drop-down instead of a long list. -->
+        <label class="cat-select select">
+          <span class="visually-hidden">Category</span>
+          <select (change)="setFilter({ category: $any($event.target).value || null })">
+            <option value="" [selected]="!category()">All categories</option>
+            @for (g of categories.groups(); track g.group.id) {
+              @if (g.children.length) {
+                <optgroup [label]="g.group.name">
+                  <option [value]="g.group.slug" [selected]="category() === g.group.slug">
+                    All {{ g.group.name }}
+                  </option>
+                  @for (c of g.children; track c.id) {
+                    <option [value]="c.slug" [selected]="category() === c.slug">
+                      {{ c.name }}
+                    </option>
+                  }
+                </optgroup>
+              } @else {
+                <option [value]="g.group.slug" [selected]="category() === g.group.slug">
+                  {{ g.group.name }}
+                </option>
+              }
+            }
+          </select>
+        </label>
+
+        <div class="cat-list">
+          <label class="cat-find">
+            <app-icon name="search" [size]="15" />
+            <span class="visually-hidden">Find a category</span>
+            <input
+              #catFind
+              type="search"
+              placeholder="Find a category"
+              (input)="categoryTerm.set(catFind.value)"
+            />
+          </label>
+          <div class="options scroll">
+            <button type="button" [class.on]="!category()" (click)="setFilter({ category: null })">
+              All categories
             </button>
-          }
+            @for (g of categoryGroups(); track g.group.id) {
+              <button
+                type="button"
+                class="group"
+                [class.on]="category() === g.group.slug"
+                (click)="setFilter({ category: g.group.slug })"
+              >
+                {{ g.group.name }}
+              </button>
+              @for (c of g.children; track c.id) {
+                <button
+                  type="button"
+                  class="child"
+                  [class.on]="category() === c.slug"
+                  (click)="setFilter({ category: c.slug })"
+                >
+                  {{ c.name }}
+                  <span class="n">{{ categories.count(c.slug) }}</span>
+                </button>
+              }
+            } @empty {
+              <p class="no-match">No category matches.</p>
+            }
+          </div>
         </div>
       </section>
 

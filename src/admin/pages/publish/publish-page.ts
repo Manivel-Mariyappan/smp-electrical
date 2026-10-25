@@ -82,6 +82,7 @@ export class PublishPage {
 
   readonly files: { kind: DraftKind; file: string; label: string }[] = [
     { kind: 'products', file: 'products.json', label: 'Products and prices' },
+    { kind: 'categories', file: 'categories.json', label: 'Categories and departments' },
     { kind: 'brands', file: 'brands.json', label: 'Brands' },
     { kind: 'offers', file: 'offers.json', label: 'Offers' },
     { kind: 'settings', file: 'settings.json', label: 'Shop details, services & WhatsApp' },
@@ -90,6 +91,7 @@ export class PublishPage {
   download(kind: DraftKind, file: string): void {
     const data = {
       products: this.store.products(),
+      categories: this.store.categories(),
       brands: this.store.brands(),
       offers: this.store.offers(),
       settings: this.store.settings(),

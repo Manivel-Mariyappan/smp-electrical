@@ -8,8 +8,8 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { categoryName } from '../../core/config/categories';
 import { Product } from '../../core/models';
+import { CategoryService } from '../../core/services/category.service';
 import { ContentStore } from '../../core/services/content-store';
 import { OrderList } from '../../core/services/order-list';
 import { ProductService } from '../../core/services/product.service';
@@ -32,6 +32,7 @@ export class ProductDetail {
   private readonly whatsapp = inject(WhatsappService);
   readonly store = inject(ContentStore);
   readonly orderList = inject(OrderList);
+  private readonly categories = inject(CategoryService);
 
   readonly slug = input.required<string>();
 
@@ -65,7 +66,7 @@ export class ProductDetail {
     return p ? this.orderList.quantityOf(p.code) : 0;
   });
   readonly categoryLinks = computed(() =>
-    (this.product()?.categories ?? []).map((slug) => ({ slug, name: categoryName(slug) })),
+    (this.product()?.categories ?? []).map((slug) => ({ slug, name: this.categories.name(slug) })),
   );
   readonly formatInr = formatInr;
 

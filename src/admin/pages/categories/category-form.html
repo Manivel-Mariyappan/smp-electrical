@@ -40,18 +40,25 @@
           formControlName="slug"
           [class.is-invalid]="invalid('slug')"
         />
-        <div class="form-text">/collections/{{ form.controls.slug.value || '…' }}</div>
+        <div class="form-text">/products?category={{ form.controls.slug.value || '…' }}</div>
       </div>
       <div class="col-md-6">
-        <label class="form-label" for="c-parent">Parent category</label>
+        <label class="form-label" for="c-parent">Department</label>
         <ng-select
           labelForId="c-parent"
           formControlName="parentId"
           [items]="parents()"
           bindLabel="name"
           bindValue="id"
-          placeholder="Select parent category (optional)"
+          placeholder="None, this is a department"
         />
+        <div class="form-text">
+          @if (hasChildren()) {
+            This is a department with {{ childCount() }} categories, so it cannot go inside another.
+          } @else {
+            Group this category under a department, e.g. Electrical.
+          }
+        </div>
       </div>
       <div class="col-md-6">
         <label class="form-label" for="c-order">Display order</label>
@@ -113,7 +120,7 @@
       }
       <input
         class="form-control"
-        placeholder="Or enter an image path, e.g. images/necklaces.webp"
+        placeholder="Or enter an image path, e.g. images/categories/pipes.webp"
         [value]="image().startsWith('data:') ? '' : image()"
         (change)="image.set($any($event.target).value.trim())"
       />
@@ -130,7 +137,7 @@
           id="c-active"
           formControlName="active"
         />
-        <label class="form-check-label" for="c-active">Active</label>
+        <label class="form-check-label" for="c-active">Active (shown on the website)</label>
       </div>
       <div class="form-check form-switch">
         <input
@@ -140,7 +147,9 @@
           id="c-menu"
           formControlName="showInMenu"
         />
-        <label class="form-check-label" for="c-menu">Show in website menu</label>
+        <label class="form-check-label" for="c-menu">
+          Featured: show in the header, on the home page and in the footer
+        </label>
       </div>
     </div>
   </admin-card>

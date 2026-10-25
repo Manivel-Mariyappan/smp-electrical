@@ -21,6 +21,7 @@ npm run build        # production build -> dist/smp-electrical/browser
 | Route | Page |
 |---|---|
 | `/` | Home: search, quick enquiry, categories, offers, deals, brands, new arrivals, services, visit us |
+| `/categories` | All categories by department, with search |
 | `/products` | All products with category, brand, price, stock and offer filters |
 | `/products/:slug` | Product detail: MRP, our price, discount, quantity, specs, order on WhatsApp |
 | `/offers` | Current offers and their products |
@@ -34,14 +35,17 @@ Open `/admin` and sign in with **admin / smp@admin**. Change the passcode before
 the SHA-256 hash of the new passcode in `adminPasscodeSha256` in
 `src/app/core/config/app-config.ts`.
 
-The admin manages products, brands, offers and shop settings. Changes are saved as drafts in the
+The admin manages products, categories, brands, offers and shop settings. Categories are grouped
+into departments (for example Electrical with Wires & Cables inside it), and the ones marked
+**Featured** show in the header, on the home page and in the footer. The site is built for 40 to 50+
+categories: the rest are reached through the "All categories" menu, which has search. Changes are saved as drafts in the
 browser, so you can see them on the website straight away. To make them live for everyone:
 
 1. Open **Publish** and download the JSON files.
 2. Replace the files in `public/data/` with them.
 3. Build and deploy again.
 
-Categories, enquiries and admin users are UI-only screens for now. They are ready for a backend
+Enquiries and admin users are UI-only screens for now. They are ready for a backend
 later.
 
 ## Before going live
@@ -50,13 +54,14 @@ later.
       (or `public/data/settings.json`). WhatsApp and phone are already set to 97869 95053.
 - [ ] Replace the demo products. They use made-up brand names and drawn images. Use
       **Delete demo products** on the Products page and add the real stock.
+- [ ] Replace the demo categories with your own in **Categories**, and mark 8 to 12 as Featured.
 - [ ] Add real brands and offers.
 - [ ] Change the admin passcode.
 
 ## Project layout
 
 ```
-public/data/          products.json, brands.json, offers.json, settings.json
+public/data/          products.json, categories.json, brands.json, offers.json, settings.json
 public/demo/          demo product and category images
 src/app/core/         models, config, services (content, products, WhatsApp, SEO)
 src/app/shared/       header, footer, product card, offer banner, quick enquiry

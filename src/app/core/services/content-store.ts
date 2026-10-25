@@ -2,12 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_CONFIG } from '../config/app-config';
-import { Brand, Offer, Product, ShopSettings } from '../models';
+import { Brand, Category, Offer, Product, ShopSettings } from '../models';
 
 type LoadState = 'loading' | 'ready' | 'error';
 
 const DRAFT_KEYS = {
   products: 'smp.draft.products',
+  categories: 'smp.draft.categories',
   brands: 'smp.draft.brands',
   offers: 'smp.draft.offers',
   settings: 'smp.draft.settings',
@@ -16,6 +17,7 @@ export type DraftKind = keyof typeof DRAFT_KEYS;
 
 interface DraftValues {
   products: Product[];
+  categories: Category[];
   brands: Brand[];
   offers: Offer[];
   settings: ShopSettings;
@@ -41,6 +43,7 @@ export class ContentStore {
 
   private readonly published = {
     products: signal<Product[]>([]),
+    categories: signal<Category[]>([]),
     brands: signal<Brand[]>([]),
     offers: signal<Offer[]>([]),
     settings: signal<ShopSettings | null>(null),
@@ -48,12 +51,14 @@ export class ContentStore {
 
   private readonly drafts = signal<{ [K in DraftKind]: DraftValues[K] | null }>({
     products: readDraft('products'),
+    categories: readDraft('categories'),
     brands: readDraft('brands'),
     offers: readDraft('offers'),
     settings: readDraft('settings'),
   });
 
   readonly products = computed(() => this.drafts().products ?? this.published.products());
+  readonly categories = computed(() => this.drafts().categories ?? this.published.categories());
   readonly brands = computed(() => this.drafts().brands ?? this.published.brands());
   readonly offers = computed(() => this.drafts().offers ?? this.published.offers());
   readonly settings = computed(() => this.drafts().settings ?? this.published.settings());
@@ -80,13 +85,15 @@ export class ContentStore {
     const get = <T>(url: string) => firstValueFrom(this.http.get<T>(`${url}?v=${Date.now()}`));
     try {
       const urls = APP_CONFIG.dataUrls;
-      const [products, brands, offers, settings] = await Promise.all([
+      const [products, categories, brands, offers, settings] = await Promise.all([
         get<Product[]>(urls.products),
+        get<Category[]>(urls.categories),
         get<Brand[]>(urls.brands),
         get<Offer[]>(urls.offers),
         get<ShopSettings>(urls.settings),
       ]);
       this.published.products.set(products);
+      this.published.categories.set(categories);
       this.published.brands.set(brands);
       this.published.offers.set(offers);
       this.published.settings.set(settings);

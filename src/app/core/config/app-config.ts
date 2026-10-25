@@ -5,6 +5,7 @@ export const APP_CONFIG = {
 
   dataUrls: {
     products: 'data/products.json',
+    categories: 'data/categories.json',
     brands: 'data/brands.json',
     offers: 'data/offers.json',
     settings: 'data/settings.json',

@@ -27,7 +27,7 @@
           products
         </li>
         <li>
-          <strong>{{ categories.length }}</strong>
+          <strong>{{ categories.all().length }}</strong>
           categories
         </li>
         <li>
@@ -44,15 +44,19 @@
 <section class="container section">
   <div class="section-head">
     <h2>Shop by category</h2>
-    <a class="link-arrow" routerLink="/products">All products</a>
+    <a class="link-arrow" routerLink="/categories">All categories</a>
   </div>
   <div class="cats">
-    @for (c of categories; track c.slug) {
+    @for (c of homeCategories(); track c.id) {
       <a class="cat" routerLink="/products" [queryParams]="{ category: c.slug }">
-        <img [src]="assetUrl(categoryIcon(c.slug))" alt="" width="72" height="72" loading="lazy" />
+        <img [src]="categories.image(c)" alt="" width="72" height="72" loading="lazy" />
         <span>{{ c.name }}</span>
       </a>
     }
+    <a class="cat all" routerLink="/categories">
+      <span class="all-count">{{ categories.all().length }}</span>
+      <span>View all categories</span>
+    </a>
   </div>
 </section>
 

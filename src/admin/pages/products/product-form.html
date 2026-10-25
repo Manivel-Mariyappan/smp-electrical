@@ -85,9 +85,10 @@
             <ng-select
               labelForId="pf-cats"
               formControlName="categories"
-              [items]="categories"
+              [items]="categories()"
               bindLabel="name"
               bindValue="slug"
+              groupBy="group"
               [multiple]="true"
               [closeOnSelect]="false"
               placeholder="Select one or more categories"

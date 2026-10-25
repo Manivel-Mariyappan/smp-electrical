@@ -40,9 +40,10 @@
         <label class="form-label small" for="f-category">Category</label>
         <ng-select
           labelForId="f-category"
-          [items]="categories"
+          [items]="categories()"
           bindLabel="name"
           bindValue="slug"
+          groupBy="group"
           placeholder="All categories"
           [ngModel]="category()"
           (ngModelChange)="category.set($event)"

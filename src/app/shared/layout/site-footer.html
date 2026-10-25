@@ -18,9 +18,10 @@
 
   <nav aria-label="Categories">
     <h2>Categories</h2>
-    @for (c of categories; track c.slug) {
+    @for (c of categories(); track c.id) {
       <a [routerLink]="['/products']" [queryParams]="{ category: c.slug }">{{ c.name }}</a>
     }
+    <a class="more" routerLink="/categories">All categories &rarr;</a>
   </nav>
 
   <nav aria-label="Explore">

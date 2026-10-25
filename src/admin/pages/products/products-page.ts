@@ -10,10 +10,10 @@ import {
   ICellRendererParams,
   RowClassRules,
 } from 'ag-grid-community';
-import { CATEGORIES, categoryName } from '../../../app/core/config/categories';
 import { Product } from '../../../app/core/models';
 import { ContentStore } from '../../../app/core/services/content-store';
 import { formatInr } from '../../../app/core/utils/price';
+import { categoryOptions } from '../../core/category-options';
 import { AdminAlerts } from '../../core/alerts.service';
 import {
   adminGridTheme,
@@ -52,7 +52,10 @@ export class ProductsPage {
   private readonly alerts = inject(AdminAlerts);
 
   readonly theme = adminGridTheme;
-  readonly categories = CATEGORIES;
+  readonly categories = computed(() => categoryOptions(this.store.categories(), true));
+  private readonly categoryNames = computed(
+    () => new Map(this.store.categories().map((c) => [c.slug, c.name])),
+  );
   readonly brands = computed(() => this.store.brands().map((b) => b.name));
 
   // Filters
@@ -75,13 +78,14 @@ export class ProductsPage {
     const name = this.name().trim().toLowerCase();
     const code = this.code().trim().toLowerCase();
     const category = this.category();
+    const inCategory = this.categories().find((c) => c.slug === category)?.slugs ?? [category];
     const brand = this.brand();
 
     return this.store.products().filter((p) => {
       if (p.deleted && !this.showDeleted()) return false;
       if (name && !p.name.toLowerCase().includes(name)) return false;
       if (code && !p.code.toLowerCase().includes(code)) return false;
-      if (category && !p.categories.includes(category)) return false;
+      if (category && !p.categories.some((c) => inCategory.includes(c))) return false;
       if (brand && p.brand !== brand) return false;
       if (this.onlyPublished() && !p.published) return false;
       if (this.onlyOffer() && !p.onOffer) return false;
@@ -153,7 +157,8 @@ export class ProductsPage {
       headerName: 'Category',
       colId: 'category',
       width: 150,
-      valueGetter: (p) => categoryName(p.data?.categories[0] ?? ''),
+      valueGetter: (p) =>
+        (p.data?.categories ?? []).map((slug) => this.categoryNames().get(slug) ?? slug).join(', '),
     },
     {
       headerName: 'Price',

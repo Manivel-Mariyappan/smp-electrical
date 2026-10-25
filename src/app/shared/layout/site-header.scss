@@ -172,11 +172,40 @@
 }
 
 .cats {
+  position: relative;
   border-top: 1px solid var(--line);
+}
+
+// Stays in place while the featured categories scroll sideways on small screens.
+.all-cats {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: 0.35rem;
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 10px 0 10px -4px #fff;
+  cursor: pointer;
+
+  &:hover,
+  &.open {
+    background: var(--accent-ink);
+  }
 }
 
 .cats-row {
   display: flex;
+  align-items: center;
   gap: 0.35rem;
   overflow-x: auto;
   scrollbar-width: none;

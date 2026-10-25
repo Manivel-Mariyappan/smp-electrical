@@ -9,9 +9,9 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgbActiveOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { Category } from '../../../app/core/models';
+import { ContentStore } from '../../../app/core/services/content-store';
 import { assetUrl, slugify } from '../../../app/core/utils/url';
-import { AdminDataService } from '../../core/admin-data.service';
-import { AdminCategory } from '../../core/admin-models';
 import { AdminAlerts } from '../../core/alerts.service';
 import { resizeToWebp } from '../../core/image-resize';
 import { newId } from '../../core/local-collection';
@@ -32,20 +32,26 @@ import { AdminCard } from '../../shared/admin-card';
   `,
 })
 export class CategoryForm implements OnInit {
-  private readonly data = inject(AdminDataService);
+  private readonly store = inject(ContentStore);
   private readonly fb = inject(FormBuilder);
   private readonly alerts = inject(AdminAlerts);
   readonly offcanvas = inject(NgbActiveOffcanvas);
   readonly assetUrl = assetUrl;
 
   // null when adding a new category
-  category: AdminCategory | null = null;
+  category: Category | null = null;
 
   readonly image = signal('');
   readonly submitted = signal(false);
+
+  // Only one level: a department can't go inside another one.
   readonly parents = computed(() =>
-    this.data.categories.all().filter((c) => c.id !== this.category?.id),
+    this.store.categories().filter((c) => !c.parentId && c.id !== this.category?.id),
   );
+  readonly childCount = computed(
+    () => this.store.categories().filter((c) => c.parentId === this.category?.id).length,
+  );
+  readonly hasChildren = computed(() => !!this.category && this.childCount() > 0);
 
   readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(80)]],
@@ -54,7 +60,7 @@ export class CategoryForm implements OnInit {
     displayOrder: this.fb.control<string | number | null>(null),
     description: [''],
     active: [true],
-    showInMenu: [true],
+    showInMenu: [false],
     metaTitle: [''],
     metaDescription: [''],
   });
@@ -65,8 +71,9 @@ export class CategoryForm implements OnInit {
       this.form.patchValue(c);
       this.image.set(c.image);
     } else {
-      this.form.controls.displayOrder.setValue(this.data.categories.all().length + 1);
+      this.form.controls.displayOrder.setValue(this.store.categories().length + 1);
     }
+    if (this.hasChildren()) this.form.controls.parentId.disable();
     this.form.controls.name.valueChanges.subscribe((name) => {
       if (!c && !this.form.controls.slug.dirty) this.form.controls.slug.setValue(slugify(name));
     });
@@ -90,7 +97,8 @@ export class CategoryForm implements OnInit {
       return;
     }
     const v = this.form.getRawValue();
-    if (this.data.categories.all().some((c) => c.slug === v.slug && c.id !== this.category?.id)) {
+    const others = this.store.categories().filter((c) => c.id !== this.category?.id);
+    if (others.some((c) => c.slug === v.slug)) {
       void this.alerts.error(
         'Duplicate URL slug',
         `"${v.slug}" is already used by another category.`,
@@ -98,14 +106,36 @@ export class CategoryForm implements OnInit {
       return;
     }
     if (this.category && !(await this.alerts.confirm('Update this category?', v.name))) return;
-    const record: AdminCategory = {
+
+    const record: Category = {
       id: this.category?.id ?? newId('cat'),
       ...v,
       displayOrder: Number(v.displayOrder) || 0,
       image: this.image(),
       updatedAt: new Date().toISOString(),
     };
-    this.data.categories.upsert(record);
+    this.store.saveDraft(
+      'categories',
+      this.category
+        ? this.store.categories().map((c) => (c.id === record.id ? record : c))
+        : [...this.store.categories(), record],
+    );
+
+    // Products store category slugs, so a renamed slug has to follow into them.
+    const oldSlug = this.category?.slug;
+    if (oldSlug && oldSlug !== record.slug) {
+      this.store.saveDraft(
+        'products',
+        this.store
+          .products()
+          .map((p) =>
+            p.categories.includes(oldSlug)
+              ? { ...p, categories: p.categories.map((s) => (s === oldSlug ? record.slug : s)) }
+              : p,
+          ),
+      );
+    }
+
     this.offcanvas.close(record);
     void this.alerts.success(this.category ? 'Category updated' : 'Category added', record.name);
   }

@@ -1,5 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { Product } from '../models';
+import { CategoryService } from './category.service';
 import { ContentStore } from './content-store';
 
 export type SortKey = 'newest' | 'name' | 'price-asc' | 'price-desc' | 'discount';
@@ -19,6 +20,7 @@ const discountOf = (p: Product) => (p.mrp && p.price && p.price < p.mrp ? 1 - p.
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private readonly store = inject(ContentStore);
+  private readonly categories = inject(CategoryService);
 
   readonly state = this.store.state;
 
@@ -64,14 +66,18 @@ export class ProductService {
 
   query(q: ProductQuery): Product[] {
     const term = q.search?.trim().toLowerCase();
+    const inCategory = q.category ? this.categories.slugsFor(q.category) : null;
     const items = this.published().filter((p) => {
-      if (q.category && !p.categories.includes(q.category)) return false;
+      if (inCategory && !p.categories.some((c) => inCategory.includes(c))) return false;
       if (q.brand && p.brand !== q.brand) return false;
       if (q.inStockOnly && p.stockStatus === 'Out of stock') return false;
       if (q.onOfferOnly && !p.onOffer) return false;
       if (q.maxPrice && (p.price ?? Infinity) > q.maxPrice) return false;
       if (term) {
-        const haystack = [p.name, p.code, p.brand, p.description].join(' ').toLowerCase();
+        const categoryNames = p.categories.map((c) => this.categories.name(c));
+        const haystack = [p.name, p.code, p.brand, p.description, ...categoryNames]
+          .join(' ')
+          .toLowerCase();
         if (!haystack.includes(term)) return false;
       }
       return true;

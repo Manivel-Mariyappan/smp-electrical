@@ -10,11 +10,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgbActiveOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { CATEGORIES } from '../../../app/core/config/categories';
 import { Product, StockStatus, Unit } from '../../../app/core/models';
 import { ContentStore } from '../../../app/core/services/content-store';
 import { UNIT_LABELS, discountPercent, formatInr } from '../../../app/core/utils/price';
 import { assetUrl, slugify } from '../../../app/core/utils/url';
+import { categoryOptions } from '../../core/category-options';
 import { AdminAlerts } from '../../core/alerts.service';
 import { resizeToWebp } from '../../core/image-resize';
 import { NumbersOnlyDirective } from '../../core/numbers-only.directive';
@@ -43,7 +43,7 @@ export class ProductForm implements OnInit {
   // null when adding a new product
   product: Product | null = null;
 
-  readonly categories = CATEGORIES;
+  readonly categories = computed(() => categoryOptions(this.store.categories()));
   readonly brands = computed(() => this.store.brands().map((b) => b.name));
   readonly units = (Object.keys(UNIT_LABELS) as Unit[]).map((value) => ({
     value,

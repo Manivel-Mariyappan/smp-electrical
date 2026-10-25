@@ -1,20 +1,5 @@
 // Records for the planned backend tables. Kept in localStorage for now (see LocalCollection).
 
-export interface AdminCategory {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-  image: string;
-  parentId: string | null;
-  displayOrder: number;
-  active: boolean;
-  showInMenu: boolean;
-  metaTitle: string;
-  metaDescription: string;
-  updatedAt: string;
-}
-
 export type AdminRole = 'Admin' | 'Staff';
 
 export interface AdminUser {

@@ -48,7 +48,18 @@
 
 <nav class="cats" aria-label="Product categories">
   <div class="container cats-row">
-    @for (c of categories; track c.slug) {
+    <button
+      type="button"
+      class="all-cats"
+      [class.open]="catsOpen()"
+      (click)="catsOpen.update((v) => !v)"
+      [attr.aria-expanded]="catsOpen()"
+      aria-controls="category-menu"
+    >
+      <app-icon [name]="catsOpen() ? 'close' : 'menu'" [size]="16" />
+      All categories
+    </button>
+    @for (c of featured(); track c.id) {
       <a
         [routerLink]="['/products']"
         [queryParams]="{ category: c.slug }"
@@ -58,6 +69,9 @@
       </a>
     }
   </div>
+  @if (catsOpen()) {
+    <app-category-menu id="category-menu" (closed)="catsOpen.set(false)" />
+  }
 </nav>
 
 <div id="mobile-menu" class="mobile-menu" [attr.inert]="menuOpen() ? null : ''">
@@ -71,6 +85,7 @@
     @for (link of links; track link.label) {
       <a [routerLink]="link.path">{{ link.label }}</a>
     }
+    <a routerLink="/categories">All categories</a>
   </nav>
   @if (enquireHref(); as href) {
     <a class="btn btn-whatsapp" [href]="href" target="_blank" rel="noopener">

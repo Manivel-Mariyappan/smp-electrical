@@ -1,21 +1,58 @@
-<admin-ui-only-note api="/api/categories" />
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Categories</div>
+      <div class="fs-3 fw-semibold">{{ summary().total }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Departments</div>
+      <div class="fs-3 fw-semibold">{{ summary().departments }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Featured</div>
+      <div class="fs-3 fw-semibold">{{ summary().featured }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Hidden</div>
+      <div class="fs-3 fw-semibold">{{ summary().hidden }}</div>
+    </div>
+  </div>
+</div>
+
 <div class="card border-0 shadow-sm">
   <div class="card-header bg-white d-flex flex-wrap align-items-center gap-2 py-3">
     <input
       type="search"
       class="form-control form-control-sm"
-      style="max-width: 320px"
-      placeholder="Search by category name"
+      style="max-width: 280px"
+      placeholder="Search by category name or slug"
       (input)="search.set($any($event.target).value)"
     />
+    <select
+      class="form-select form-select-sm"
+      style="max-width: 220px"
+      aria-label="Department"
+      (change)="department.set($any($event.target).value || null)"
+    >
+      <option value="">All departments</option>
+      @for (d of departments(); track d.id) {
+        <option [value]="d.id">{{ d.name }}</option>
+      }
+    </select>
     <button type="button" class="btn btn-sm btn-primary ms-auto" (click)="open(null)">
       + Add category
     </button>
   </div>
   <ag-grid-angular
-    style="display: block; height: calc(100vh - 260px); min-height: 400px"
+    style="display: block; height: calc(100vh - 340px); min-height: 420px"
     [theme]="theme"
-    [rowData]="data.categories.all()"
+    [rowData]="rows()"
     [columnDefs]="columns"
     [defaultColDef]="{
       sortable: true,
@@ -25,8 +62,15 @@
     }"
     [getRowId]="getRowId"
     [quickFilterText]="search()"
-    [rowHeight]="60"
+    [rowHeight]="56"
     [pagination]="true"
-    [paginationPageSize]="20"
+    [paginationPageSize]="50"
+    [paginationPageSizeSelector]="[20, 50, 100]"
+    (cellValueChanged)="onCellChanged($event)"
   />
 </div>
+<p class="small text-body-secondary mt-2">
+  Departments group your categories on the website, for example Electrical with Wires & Cables
+  inside it. Featured categories appear in the header, on the home page and in the footer. You can
+  tick Active or Featured directly in the table.
+</p>
