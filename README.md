@@ -46,9 +46,8 @@ later.
 
 ## Before going live
 
-- [ ] Fill in the shop address, WhatsApp number, phone, email and GSTIN in **Shop settings**
-      (or `public/data/settings.json`). Until a WhatsApp number is set, order buttons show
-      "Contact the shop".
+- [ ] Fill in the shop address, email and GSTIN in **Shop settings**
+      (or `public/data/settings.json`). WhatsApp and phone are already set to 97869 95053.
 - [ ] Replace the demo products. They use made-up brand names and drawn images. Use
       **Delete demo products** on the Products page and add the real stock.
 - [ ] Add real brands and offers.
