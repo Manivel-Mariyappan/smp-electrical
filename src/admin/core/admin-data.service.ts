@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
-import { AdminUser, Enquiry } from './admin-models';
+import { AdminUser, Enquiry, Order } from './admin-models';
 import { LocalCollection } from './local-collection';
 
 const now = () => new Date().toISOString();
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
-// Local data for the screens that don't have an API yet (users and enquiries). Swap for HttpClient calls later.
+// Local data for the screens that don't have an API yet (users, enquiries and orders).
+// Swap for HttpClient calls later.
 @Injectable({ providedIn: 'root' })
 export class AdminDataService {
   readonly users = new LocalCollection<AdminUser>('smp.admin.users', () => [
@@ -52,6 +53,25 @@ export class AdminDataService {
       followUpDate: daysAgo(-1),
       assignedTo: 'admin',
       notes: 'Demo row.',
+    },
+  ]);
+
+  readonly orders = new LocalCollection<Order>('smp.admin.orders', () => [
+    {
+      id: 'ord-sample-1',
+      ref: 'SMP-SAMPLE-0001',
+      date: daysAgo(1),
+      customerName: 'Sample Customer',
+      mobile: '9000000001',
+      source: 'WhatsApp',
+      status: 'Confirmed',
+      items: [
+        { code: 'SMP-LT-101', name: 'LED Bulb 9W Cool Day Light', quantity: 10, price: 99 },
+        { code: 'SMP-SW-101', name: '6A One-Way Modular Switch', quantity: 12, price: 52 },
+      ],
+      total: 1614,
+      notes: 'Demo row. Delete once real orders come in.',
+      updatedAt: daysAgo(1),
     },
   ]);
 }

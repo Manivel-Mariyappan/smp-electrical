@@ -5,7 +5,25 @@ import { ContentStore } from './content-store';
 import { WhatsappService, enquiryMessages } from './whatsapp.service';
 
 const STORAGE_KEY = 'smp.order-list';
+const REF_KEY = 'smp.order-ref';
 const MAX_QUANTITY = 9999;
+
+// e.g. SMP-261025-4821: the date plus four random digits, enough for a local shop.
+export function newOrderRef(date = new Date()): string {
+  const yymmdd = [date.getFullYear() % 100, date.getMonth() + 1, date.getDate()]
+    .map((n) => String(n).padStart(2, '0'))
+    .join('');
+  const random = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+  return `SMP-${yymmdd}-${random}`;
+}
+
+function readRef(): string {
+  try {
+    return localStorage.getItem(REF_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
 
 interface SavedItem {
   code: string;
@@ -35,6 +53,8 @@ export class OrderList {
   private readonly whatsapp = inject(WhatsappService);
 
   private readonly items = signal<SavedItem[]>(readSaved());
+  // One reference per list, so the shop can match the WhatsApp message to the order it logs.
+  readonly ref = signal(readRef() || newOrderRef());
   readonly panelOpen = signal(false);
   readonly customerName = signal('');
 
@@ -61,7 +81,7 @@ export class OrderList {
       return `${i + 1}. ${l.product.name} (${l.product.code}) x ${l.quantity}${amount}`;
     });
     return this.whatsapp.link(
-      enquiryMessages.order(lines, this.total() || null, this.customerName().trim()),
+      enquiryMessages.order(this.ref(), lines, this.total() || null, this.customerName().trim()),
     );
   });
 
@@ -69,6 +89,7 @@ export class OrderList {
     effect(() => {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items()));
+        localStorage.setItem(REF_KEY, this.ref());
       } catch {
         // Private browsing can block storage; the list still works for this visit.
       }
@@ -97,7 +118,9 @@ export class OrderList {
     this.setQuantity(code, 0);
   }
 
+  // A cleared list starts a new order with a new reference.
   clear(): void {
     this.items.set([]);
+    this.ref.set(newOrderRef());
   }
 }

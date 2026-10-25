@@ -1,0 +1,260 @@
+<div class="offcanvas-header border-bottom bg-white">
+  <h2 class="offcanvas-title h5 mb-0" id="order-form-title">
+    {{ order ? 'Order ' + order.ref : 'Add order' }}
+  </h2>
+  <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+</div>
+
+<form
+  class="offcanvas-body bg-body-tertiary"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  id="order-form"
+  novalidate
+>
+  @if (!order) {
+    <admin-card
+      heading="Paste WhatsApp order"
+      subtitle="Copy the customer's message from WhatsApp and paste it here"
+      icon="⎘"
+    >
+      <textarea
+        class="form-control mb-2"
+        rows="5"
+        placeholder="Paste the order message, e.g. Hello, I would like to order these items: 1. LED Bulb 9W (SMP-LT-101) x 2 ..."
+        aria-label="WhatsApp order message"
+        [value]="pasted()"
+        (input)="pasted.set($any($event.target).value)"
+      ></textarea>
+      <button
+        type="button"
+        class="btn btn-sm btn-primary"
+        [disabled]="!pasted().trim()"
+        (click)="readMessage()"
+      >
+        Fill order from message
+      </button>
+      @if (pasteResult(); as result) {
+        <div
+          class="alert small mt-3 mb-0"
+          [class.alert-success]="result.ok"
+          [class.alert-warning]="!result.ok"
+        >
+          {{ result.text }}
+          @if (result.unknown.length) {
+            <div class="mt-2">
+              Not in the catalogue (kept with the price from the message):
+              <ul class="mb-0">
+                @for (line of result.unknown; track line) {
+                  <li>{{ line }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      }
+      <div card-footer>
+        Or skip this and type the order below, e.g. for phone or counter orders.
+      </div>
+    </admin-card>
+  }
+
+  <admin-card heading="Customer" subtitle="Who placed the order" icon="☺" [required]="true">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="o-name">
+          Customer name
+          <span class="text-danger">*</span>
+        </label>
+        <input
+          id="o-name"
+          placeholder="Enter customer name"
+          class="form-control"
+          formControlName="customerName"
+          [class.is-invalid]="invalid('customerName')"
+        />
+        <div class="invalid-feedback">Customer name is required.</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="o-mobile">Mobile</label>
+        <div class="input-group">
+          <span class="input-group-text">+91</span>
+          <input
+            id="o-mobile"
+            placeholder="Enter 10-digit mobile number"
+            class="form-control"
+            type="text"
+            maxlength="10"
+            formControlName="mobile"
+            appNumbersOnly
+            [decimals]="0"
+            [class.is-invalid]="invalid('mobile')"
+          />
+        </div>
+        @if (invalid('mobile')) {
+          <div class="invalid-feedback d-block">Enter a 10-digit mobile number.</div>
+        }
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="o-ref">
+          Order ref
+          <span class="text-danger">*</span>
+        </label>
+        <input
+          id="o-ref"
+          placeholder="Enter order reference"
+          class="form-control"
+          formControlName="ref"
+          [class.is-invalid]="invalid('ref')"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="o-date">Order date</label>
+        <div class="input-group">
+          <input
+            id="o-date"
+            class="form-control"
+            formControlName="date"
+            ngbDatepicker
+            #d1="ngbDatepicker"
+            placeholder="dd-mm-yyyy"
+            readonly
+            (click)="d1.toggle()"
+          />
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="d1.toggle()"
+            aria-label="Open calendar"
+          >
+            📅
+          </button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="o-source">Source</label>
+        <ng-select
+          labelForId="o-source"
+          placeholder="Select source"
+          formControlName="source"
+          [items]="sources"
+          [clearable]="false"
+          [searchable]="false"
+        />
+      </div>
+    </div>
+  </admin-card>
+
+  <admin-card heading="Items" subtitle="Products, quantities and prices" icon="◆" [required]="true">
+    <button card-actions type="button" class="btn btn-sm btn-outline-primary" (click)="addItem()">
+      + Add item
+    </button>
+    <div formArrayName="items" class="vstack gap-3">
+      @for (row of form.controls.items.controls; track row; let i = $index) {
+        <div [formGroupName]="i" class="border rounded-3 p-3 bg-white">
+          <div class="row g-2 align-items-end">
+            <div class="col-12">
+              <label class="form-label small mb-1" [for]="'o-prod-' + i">Product</label>
+              <ng-select
+                [labelForId]="'o-prod-' + i"
+                formControlName="code"
+                [items]="products()"
+                bindLabel="label"
+                bindValue="code"
+                placeholder="Search by product name or code (optional)"
+                (change)="onProduct(i, $event)"
+              />
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small mb-1" [for]="'o-item-' + i">Item name</label>
+              <input
+                [id]="'o-item-' + i"
+                class="form-control"
+                formControlName="name"
+                placeholder="Enter item name"
+              />
+            </div>
+            <div class="col-4 col-md-2">
+              <label class="form-label small mb-1" [for]="'o-qty-' + i">Qty</label>
+              <input
+                [id]="'o-qty-' + i"
+                class="form-control"
+                type="text"
+                formControlName="quantity"
+                appNumbersOnly
+                [decimals]="0"
+                placeholder="0"
+              />
+            </div>
+            <div class="col-5 col-md-3">
+              <label class="form-label small mb-1" [for]="'o-price-' + i">Price each</label>
+              <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input
+                  [id]="'o-price-' + i"
+                  class="form-control"
+                  type="text"
+                  formControlName="price"
+                  appNumbersOnly
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+            <div class="col-3 col-md-2 d-flex gap-2 align-items-center justify-content-end">
+              <span class="fw-semibold small text-nowrap">
+                {{ lineTotal(i) ? formatInr(lineTotal(i)!) : '—' }}
+              </span>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="removeItem(i)"
+                aria-label="Remove item"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <div card-footer class="d-flex justify-content-between align-items-center">
+      <span>Items without a name or quantity are ignored.</span>
+      <span class="fs-5 fw-semibold text-body">Total {{ formatInr(total()) }}</span>
+    </div>
+  </admin-card>
+
+  <admin-card heading="Status" subtitle="Where the order is now" icon="◷">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="o-status">Status</label>
+        <ng-select
+          labelForId="o-status"
+          placeholder="Select status"
+          formControlName="status"
+          [items]="statuses"
+          [clearable]="false"
+          [searchable]="false"
+        />
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="o-notes">Notes</label>
+        <textarea
+          id="o-notes"
+          placeholder="Enter notes, e.g. deliver after 5 pm, paid by UPI"
+          class="form-control"
+          rows="2"
+          formControlName="notes"
+        ></textarea>
+      </div>
+    </div>
+  </admin-card>
+</form>
+
+<div class="border-top bg-white p-3 d-flex justify-content-end gap-2">
+  <button type="button" class="btn btn-outline-secondary" (click)="offcanvas.dismiss()">
+    Cancel
+  </button>
+  <button type="submit" form="order-form" class="btn btn-primary px-4">
+    {{ order ? 'Update order' : 'Save order' }}
+  </button>
+</div>

@@ -41,7 +41,13 @@ export class AdminShell {
         { path: 'offers', label: 'Offers', icon: '%' },
       ],
     },
-    { group: 'Customers', items: [{ path: 'enquiries', label: 'Enquiries', icon: '✉' }] },
+    {
+      group: 'Customers',
+      items: [
+        { path: 'orders', label: 'Orders', icon: '▤' },
+        { path: 'enquiries', label: 'Enquiries', icon: '✉' },
+      ],
+    },
     {
       group: 'Settings',
       items: [

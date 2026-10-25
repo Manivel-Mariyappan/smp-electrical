@@ -32,3 +32,28 @@ export interface Enquiry {
   assignedTo: string;
   notes: string;
 }
+
+export type OrderSource = 'WhatsApp' | 'Phone call' | 'Walk-in';
+export type OrderStatus = 'New' | 'Confirmed' | 'Packed' | 'Delivered' | 'Cancelled';
+
+export interface OrderItem {
+  code: string;
+  name: string;
+  quantity: number;
+  // Price per unit agreed with the customer; null for "ask for price" items not yet quoted.
+  price: number | null;
+}
+
+export interface Order {
+  id: string;
+  ref: string;
+  date: string;
+  customerName: string;
+  mobile: string;
+  source: OrderSource;
+  status: OrderStatus;
+  items: OrderItem[];
+  total: number;
+  notes: string;
+  updatedAt: string;
+}

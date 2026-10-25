@@ -1,0 +1,88 @@
+<admin-ui-only-note api="/api/orders" />
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Open orders</div>
+      <div class="fs-3 fw-semibold">{{ summary().open }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Orders this month</div>
+      <div class="fs-3 fw-semibold">{{ summary().monthCount }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Value this month</div>
+      <div class="fs-3 fw-semibold">{{ formatInr(summary().monthValue) }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="small text-body-secondary">Delivered this month</div>
+      <div class="fs-3 fw-semibold">{{ summary().delivered }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter by status">
+  <button
+    type="button"
+    class="btn btn-sm"
+    [class]="status() ? 'btn-outline-secondary' : 'btn-dark'"
+    (click)="status.set(null)"
+  >
+    All
+    <span class="badge text-bg-light ms-1">{{ data.orders.all().length }}</span>
+  </button>
+  @for (s of statuses; track s) {
+    <button
+      type="button"
+      class="btn btn-sm"
+      [class]="status() === s ? 'btn-dark' : 'btn-outline-secondary'"
+      (click)="status.set(s)"
+    >
+      {{ s }}
+      <span class="badge text-bg-light ms-1">{{ counts()[s] }}</span>
+    </button>
+  }
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white d-flex flex-wrap align-items-center gap-2 py-3">
+    <input
+      type="search"
+      class="form-control form-control-sm"
+      style="max-width: 320px"
+      placeholder="Search by ref, customer, mobile or item"
+      (input)="search.set($any($event.target).value)"
+    />
+    <button type="button" class="btn btn-sm btn-primary ms-auto" (click)="open(null)">
+      + Add order
+    </button>
+  </div>
+  <ag-grid-angular
+    style="display: block; height: calc(100vh - 420px); min-height: 360px"
+    [theme]="theme"
+    [rowData]="rows()"
+    [columnDefs]="columns"
+    [defaultColDef]="{
+      sortable: true,
+      filter: true,
+      resizable: true,
+      suppressHeaderMenuButton: true,
+    }"
+    [getRowId]="getRowId"
+    [quickFilterText]="search()"
+    [rowHeight]="52"
+    [pagination]="true"
+    [paginationPageSize]="20"
+    (cellValueChanged)="onStatusChanged($event)"
+  />
+</div>
+<p class="small text-body-secondary mt-2">
+  When a customer sends an order list on WhatsApp, click Add order and paste the message.
+  Double-click a status in the table to change it.
+</p>

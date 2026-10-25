@@ -45,6 +45,12 @@ export const ADMIN_ROUTES: Routes = [
             data: { heading: 'Categories' },
           },
           {
+            path: 'orders',
+            loadComponent: () => import('./pages/orders/orders-page').then((m) => m.OrdersPage),
+            title: 'Orders | Admin',
+            data: { heading: 'Orders' },
+          },
+          {
             path: 'enquiries',
             loadComponent: () =>
               import('./pages/enquiries/enquiries-page').then((m) => m.EnquiriesPage),
