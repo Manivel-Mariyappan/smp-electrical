@@ -21,12 +21,18 @@
   </nav>
 
   <div class="actions">
-    @if (enquireHref(); as href) {
-      <a class="btn btn-whatsapp btn-sm enquire" [href]="href" target="_blank" rel="noopener">
-        <app-icon name="whatsapp" [size]="16" />
-        <span>WhatsApp</span>
-      </a>
-    }
+    <button
+      type="button"
+      class="list-btn"
+      (click)="orderList.panelOpen.set(true)"
+      [attr.aria-label]="'My order list, ' + orderList.count() + ' items'"
+    >
+      <app-icon name="list" [size]="20" />
+      <span class="list-label">My list</span>
+      @if (orderList.count()) {
+        <span class="badge">{{ orderList.count() }}</span>
+      }
+    </button>
     <button
       type="button"
       class="menu-toggle"

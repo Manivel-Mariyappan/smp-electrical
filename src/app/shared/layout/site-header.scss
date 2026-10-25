@@ -111,6 +111,51 @@
   gap: 0.5rem;
 }
 
+.list-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.4rem;
+  padding: 0 0.8rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  font-size: 0.72rem;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+@media (max-width: 720px) {
+  .list-btn {
+    padding: 0 0.6rem;
+  }
+
+  .list-label {
+    display: none;
+  }
+}
+
 .menu-toggle {
   display: none;
   width: 2.6rem;
@@ -230,13 +275,5 @@
 
   .main > .search {
     display: none;
-  }
-
-  .enquire span {
-    display: none;
-  }
-
-  .enquire {
-    padding-inline: 0.65rem;
   }
 }

@@ -106,6 +106,19 @@
             <strong>{{ t }}</strong>
           </p>
         }
+        <button type="button" class="btn btn-outline add-list" (click)="addToList(p)">
+          <app-icon name="list" [size]="18" />
+          Add {{ quantity() }} to my order list
+        </button>
+        @if (inList(); as qty) {
+          <p class="in-list" role="status">
+            <app-icon name="check" [size]="16" />
+            {{ qty }} in your list.
+            <button type="button" class="link" (click)="orderList.panelOpen.set(true)">
+              View list and send
+            </button>
+          </p>
+        }
         @if (phone()) {
           <a class="btn btn-outline call" [href]="'tel:' + phone()">
             <app-icon name="phone" [size]="18" />

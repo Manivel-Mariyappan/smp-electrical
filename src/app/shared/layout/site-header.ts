@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { CATEGORIES } from '../../core/config/categories';
+import { OrderList } from '../../core/services/order-list';
 import { WhatsappService } from '../../core/services/whatsapp.service';
 import { Icon } from '../icons';
 
@@ -22,6 +23,7 @@ import { Icon } from '../icons';
 export class SiteHeader {
   private readonly whatsapp = inject(WhatsappService);
   private readonly router = inject(Router);
+  readonly orderList = inject(OrderList);
 
   readonly menuOpen = signal(false);
   readonly scrolled = signal(false);

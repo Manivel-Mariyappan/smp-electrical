@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { filter } from 'rxjs';
 import { ContentStore } from './core/services/content-store';
 import { SeoService } from './core/services/seo.service';
+import { OrderPanel } from './shared/order-list/order-panel';
 import { SiteFooter } from './shared/layout/site-footer';
 import { SiteHeader } from './shared/layout/site-header';
 import { TopBar } from './shared/layout/top-bar';
@@ -13,7 +14,7 @@ import { WhatsappFab } from './shared/layout/whatsapp-fab';
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, SiteHeader, SiteFooter, WhatsappFab, TopBar],
+  imports: [RouterOutlet, RouterLink, SiteHeader, SiteFooter, WhatsappFab, TopBar, OrderPanel],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

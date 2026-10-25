@@ -20,6 +20,11 @@ export const enquiryMessages = {
     const price = p.price ? ` (${formatInr(p.price)} each)` : '';
     return `Hello, I would like to order ${quantity} x ${p.name}, Code: ${p.code}${price}. Please confirm availability and the total price.`;
   },
+  order: (lines: string[], total: number | null, name: string) => {
+    const totalLine = total ? `\nApprox. total: ${formatInr(total)}` : '';
+    const from = name ? `\nName: ${name}` : '';
+    return `Hello, I would like to order these items:\n${lines.join('\n')}\n${totalLine}${from}\n\nPlease confirm availability and the final price.`;
+  },
   list: (items: string) =>
     `Hello, I need the following items:\n${items}\nPlease share the price and availability.`,
   service: (service: string) =>

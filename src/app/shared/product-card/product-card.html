@@ -49,6 +49,27 @@
   </div>
 
   <div class="cta">
+    @if (inList(); as qty) {
+      <button
+        type="button"
+        class="btn btn-sm add added"
+        (click)="orderList.panelOpen.set(true)"
+        [attr.aria-label]="product().name + ' is in your list, view list'"
+      >
+        <app-icon name="check" [size]="16" />
+        In list ({{ qty }})
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="btn btn-sm add"
+        (click)="orderList.add(product())"
+        [attr.aria-label]="'Add ' + product().name + ' to order list'"
+      >
+        <app-icon name="list" [size]="16" />
+        Add to list
+      </button>
+    }
     <app-whatsapp-button
       [message]="message()"
       [label]="outOfStock() ? 'Ask availability' : 'Order'"

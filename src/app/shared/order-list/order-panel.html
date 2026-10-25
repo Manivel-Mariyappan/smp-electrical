@@ -1,0 +1,121 @@
+@if (list.count() && !list.panelOpen()) {
+  <button type="button" class="list-pill" (click)="list.panelOpen.set(true)">
+    <app-icon name="list" [size]="18" />
+    My order list
+    <span class="count">{{ list.count() }}</span>
+  </button>
+}
+
+@if (list.panelOpen()) {
+  <div class="backdrop" (click)="close()"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <header>
+      <div>
+        <h2 id="order-title">My order list</h2>
+        <p>Pick products, then send them all in one WhatsApp message.</p>
+      </div>
+      <button type="button" class="icon-btn" (click)="close()" aria-label="Close order list">
+        <app-icon name="close" [size]="22" />
+      </button>
+    </header>
+
+    @if (list.count()) {
+      <ul class="lines">
+        @for (line of list.lines(); track line.product.code) {
+          <li>
+            <img [src]="image(line.product.images[0])" alt="" width="64" height="64" />
+            <div class="details">
+              <a class="name" [routerLink]="['/products', line.product.slug]" (click)="close()">
+                {{ line.product.name }}
+              </a>
+              <span class="code">{{ line.product.code }}</span>
+              <span class="each">
+                @if (line.product.price) {
+                  {{ formatInr(line.product.price) }} {{ unitLabels[line.product.unit] }}
+                } @else {
+                  Ask for price
+                }
+              </span>
+              <div class="row">
+                <div class="qty" role="group" aria-label="Quantity">
+                  <button
+                    type="button"
+                    (click)="changeQuantity(line.product.code, line.quantity, -1)"
+                    aria-label="Decrease quantity"
+                  >
+                    −
+                  </button>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    [value]="line.quantity"
+                    (change)="typedQuantity(line.product.code, $any($event.target).value)"
+                    aria-label="Quantity"
+                  />
+                  <button
+                    type="button"
+                    (click)="changeQuantity(line.product.code, line.quantity, 1)"
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+                @if (line.amount; as amount) {
+                  <strong class="amount">{{ formatInr(amount) }}</strong>
+                }
+              </div>
+            </div>
+            <button
+              type="button"
+              class="remove"
+              (click)="list.remove(line.product.code)"
+              [attr.aria-label]="'Remove ' + line.product.name"
+            >
+              Remove
+            </button>
+          </li>
+        }
+      </ul>
+
+      <footer>
+        <div class="total">
+          <span>Approx. total</span>
+          <strong>{{ formatInr(list.total()) }}</strong>
+        </div>
+        @if (list.hasUnpricedItems()) {
+          <p class="note">The shop will confirm the price of "ask for price" items.</p>
+        }
+        <label class="name-field">
+          <span>Your name (optional)</span>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            [ngModel]="list.customerName()"
+            (ngModelChange)="list.customerName.set($event)"
+          />
+        </label>
+        @if (list.whatsappHref(); as href) {
+          <a class="btn btn-whatsapp send" [href]="href" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" [size]="18" />
+            Send order on WhatsApp
+          </a>
+        } @else {
+          <a class="btn btn-primary send" routerLink="/contact" (click)="close()">
+            Contact the shop
+          </a>
+        }
+        <div class="footer-links">
+          <a routerLink="/products" (click)="close()">Add more products</a>
+          <button type="button" class="link" (click)="list.clear()">Clear list</button>
+        </div>
+      </footer>
+    } @else {
+      <div class="empty">
+        <app-icon name="list" [size]="36" />
+        <p>Your list is empty.</p>
+        <p class="hint">Tap "Add to list" on any product to start.</p>
+        <a class="btn btn-primary" routerLink="/products" (click)="close()">Browse products</a>
+      </div>
+    }
+  </aside>
+}

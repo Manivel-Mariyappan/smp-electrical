@@ -142,12 +142,36 @@ h3 {
   margin-top: auto;
 }
 
-.cta ::ng-deep .btn {
+.cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cta .add {
+  width: 100%;
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+
+  &:hover {
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
+  }
+
+  &.added {
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+  }
+}
+
+.cta ::ng-deep .btn-outline {
   width: 100%;
   color: var(--whatsapp);
 }
 
-.cta ::ng-deep .btn:hover {
+.cta ::ng-deep .btn-outline:hover {
   background: var(--whatsapp);
   border-color: var(--whatsapp);
   color: #fff;

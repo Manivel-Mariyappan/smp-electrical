@@ -9,7 +9,9 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { categoryName } from '../../core/config/categories';
+import { Product } from '../../core/models';
 import { ContentStore } from '../../core/services/content-store';
+import { OrderList } from '../../core/services/order-list';
 import { ProductService } from '../../core/services/product.service';
 import { SeoService } from '../../core/services/seo.service';
 import { WhatsappService, enquiryMessages } from '../../core/services/whatsapp.service';
@@ -29,6 +31,7 @@ export class ProductDetail {
   private readonly products = inject(ProductService);
   private readonly whatsapp = inject(WhatsappService);
   readonly store = inject(ContentStore);
+  readonly orderList = inject(OrderList);
 
   readonly slug = input.required<string>();
 
@@ -57,6 +60,10 @@ export class ProductDetail {
     return p ? this.whatsapp.link(enquiryMessages.product(p, this.quantity())) : null;
   });
   readonly phone = computed(() => this.store.settings()?.phone ?? '');
+  readonly inList = computed(() => {
+    const p = this.product();
+    return p ? this.orderList.quantityOf(p.code) : 0;
+  });
   readonly categoryLinks = computed(() =>
     (this.product()?.categories ?? []).map((slug) => ({ slug, name: categoryName(slug) })),
   );
@@ -100,6 +107,10 @@ export class ProductDetail {
         },
       });
     });
+  }
+
+  addToList(product: Product): void {
+    this.orderList.add(product, this.quantity());
   }
 
   changeQuantity(by: number): void {

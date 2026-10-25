@@ -13,6 +13,14 @@ describe('WhatsApp links', () => {
     );
   });
 
+  it('builds one message for a list of products', () => {
+    const msg = enquiryMessages.order(['1. Bulb x 2 = ₹198', '2. Drill x 1'], 198, 'Ravi');
+    expect(msg).toBe(
+      'Hello, I would like to order these items:\n1. Bulb x 2 = ₹198\n2. Drill x 1\n\nApprox. total: ₹198\nName: Ravi\n\nPlease confirm availability and the final price.',
+    );
+    expect(enquiryMessages.order(['1. Drill x 1'], null, '')).not.toContain('total');
+  });
+
   it('encodes the message in the wa.me URL', () => {
     const url = whatsappUrl('+91 98765 43210', 'Wire 1.5 sq mm & switch')!;
     expect(url.startsWith('https://wa.me/919876543210?text=')).toBe(true);
