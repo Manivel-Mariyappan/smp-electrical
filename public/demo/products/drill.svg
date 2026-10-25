@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#f4f7fb"/>
+  <ellipse cx="400" cy="690" rx="230" ry="26" fill="#0f172a" opacity=".06"/>
+  <g transform="translate(140 120) scale(5.2)">
+    <path d="M22 30 h42 a8 8 0 0 1 8 8 v8 a8 8 0 0 1 -8 8 h-42z" fill="#1d4ed8"/>
+    <rect x="72" y="36" width="10" height="12" rx="2" fill="#1f2937"/>
+    <rect x="82" y="40" width="14" height="4" rx="1" fill="#94a3b8"/>
+    <path d="M30 54 h18 l-6 32 h-16z" fill="#1f2937"/>
+    <rect x="22" y="84" width="30" height="10" rx="3" fill="#1d4ed8"/>
+    <rect x="44" y="56" width="6" height="8" rx="2" fill="#f59e0b"/></g>
+  <text x="768" y="772" text-anchor="end" font-family="Arial" font-size="20" letter-spacing="3" fill="#94a3b8">DEMO IMAGE</text>
+</svg>

@@ -1,0 +1,179 @@
+<div class="offcanvas-header border-bottom bg-white">
+  <h2 class="offcanvas-title h5 mb-0" id="offer-form-title">
+    {{ offer ? 'Edit offer' : 'Add offer' }}
+  </h2>
+  <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+</div>
+
+<form
+  class="offcanvas-body bg-body-tertiary"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  id="offer-form"
+  novalidate
+>
+  <admin-card heading="Preview" icon="◉">
+    <app-offer-banner [offer]="preview()" [showLink]="false" />
+  </admin-card>
+
+  <admin-card heading="Offer details" icon="%" [required]="true">
+    <div class="row g-3">
+      <div class="col-md-7">
+        <label class="form-label" for="o-title">
+          Offer title
+          <span class="text-danger">*</span>
+        </label>
+        <input
+          id="o-title"
+          class="form-control"
+          formControlName="title"
+          placeholder="Enter offer title, e.g. LED Lighting Week"
+          [class.is-invalid]="submitted() && form.controls.title.invalid"
+        />
+        <div class="invalid-feedback">Offer title is required.</div>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label" for="o-badge">Badge text</label>
+        <input
+          id="o-badge"
+          class="form-control"
+          formControlName="badge"
+          placeholder="Enter badge, e.g. Up to 30% off"
+        />
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="o-desc">Description</label>
+        <textarea
+          id="o-desc"
+          class="form-control"
+          rows="2"
+          formControlName="description"
+          placeholder="Enter a short description of the offer"
+        ></textarea>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label" for="o-color">Banner colour</label>
+        <ng-select
+          labelForId="o-color"
+          formControlName="color"
+          [items]="colors"
+          bindLabel="label"
+          bindValue="value"
+          [clearable]="false"
+          [searchable]="false"
+          placeholder="Select colour"
+        />
+      </div>
+      <div class="col-md-7 d-flex align-items-end">
+        <div class="form-check form-switch mb-2">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="o-active"
+            formControlName="active"
+          />
+          <label class="form-check-label" for="o-active">Offer is active</label>
+        </div>
+      </div>
+    </div>
+  </admin-card>
+
+  <admin-card heading="Products in this offer" icon="◆">
+    <label class="form-label" for="o-products">Products</label>
+    <ng-select
+      labelForId="o-products"
+      formControlName="productCodes"
+      [items]="products()"
+      bindLabel="label"
+      bindValue="code"
+      [multiple]="true"
+      [closeOnSelect]="false"
+      placeholder="Search by product name or code"
+    />
+    <div card-footer>
+      These products are also marked "Show in deals & offers". Set their offer prices on the
+      Products page.
+    </div>
+  </admin-card>
+
+  <admin-card
+    heading="Dates"
+    subtitle="Optional. Leave empty to run until you switch it off"
+    icon="◷"
+  >
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <label class="form-label" for="o-start">Start date</label>
+        <div class="input-group">
+          <input
+            id="o-start"
+            class="form-control"
+            formControlName="startDate"
+            ngbDatepicker
+            #d1="ngbDatepicker"
+            placeholder="dd-mm-yyyy"
+            readonly
+            (click)="d1.toggle()"
+          />
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="d1.toggle()"
+            aria-label="Open calendar"
+          >
+            📅
+          </button>
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="form.controls.startDate.setValue(null)"
+            aria-label="Clear start date"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="o-end">End date</label>
+        <div class="input-group">
+          <input
+            id="o-end"
+            class="form-control"
+            formControlName="endDate"
+            ngbDatepicker
+            #d2="ngbDatepicker"
+            placeholder="dd-mm-yyyy"
+            readonly
+            (click)="d2.toggle()"
+          />
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="d2.toggle()"
+            aria-label="Open calendar"
+          >
+            📅
+          </button>
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="form.controls.endDate.setValue(null)"
+            aria-label="Clear end date"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </admin-card>
+</form>
+
+<div class="border-top bg-white p-3 d-flex justify-content-end gap-2">
+  <button type="button" class="btn btn-outline-secondary" (click)="offcanvas.dismiss()">
+    Cancel
+  </button>
+  <button type="submit" form="offer-form" class="btn btn-primary px-4">
+    {{ offer ? 'Update offer' : 'Add offer' }}
+  </button>
+</div>

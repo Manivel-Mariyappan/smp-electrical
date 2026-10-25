@@ -1,0 +1,281 @@
+// Admin theme on top of Bootstrap and ng-select. Only loaded on /admin.
+
+html.smp-admin {
+  --bs-primary: #1d4ed8;
+  --bs-primary-rgb: 29, 78, 216;
+  --bs-primary-text-emphasis: #1e3a8a;
+  --bs-primary-bg-subtle: #eff6ff;
+  --bs-primary-border-subtle: #bfdbfe;
+  --bs-link-color: #1e40af;
+  --bs-link-color-rgb: 30, 64, 175;
+  --bs-link-hover-color: #1e3a8a;
+  --bs-link-hover-color-rgb: 30, 58, 138;
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* White surfaces (cards, inputs, dropdowns); the page itself is light grey. */
+  --bs-body-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-card-cap-bg: #ffffff;
+  --bs-border-radius: 0.5rem;
+  --bs-focus-ring-color: rgba(29, 78, 216, 0.25);
+
+  body {
+    background: #f6f5f2;
+    font-size: 0.925rem;
+  }
+
+  .btn-primary {
+    --bs-btn-bg: #1d4ed8;
+    --bs-btn-border-color: #1d4ed8;
+    --bs-btn-hover-bg: #1e40af;
+    --bs-btn-hover-border-color: #1e40af;
+    --bs-btn-active-bg: #1e3a8a;
+    --bs-btn-active-border-color: #1e3a8a;
+    --bs-btn-disabled-bg: #1d4ed8;
+    --bs-btn-disabled-border-color: #1d4ed8;
+    --bs-btn-focus-shadow-rgb: 29, 78, 216;
+  }
+
+  .btn-outline-primary {
+    --bs-btn-color: #1e40af;
+    --bs-btn-border-color: #1d4ed8;
+    --bs-btn-hover-bg: #1d4ed8;
+    --bs-btn-hover-border-color: #1d4ed8;
+    --bs-btn-active-bg: #1e40af;
+    --bs-btn-active-border-color: #1e40af;
+    --bs-btn-focus-shadow-rgb: 29, 78, 216;
+  }
+
+  .text-primary {
+    color: #1e40af !important;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.2);
+  }
+
+  // Our own checkbox, radio and toggle switch (replacing Bootstrap's look).
+  .form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 1.5rem;
+    padding-left: 0;
+  }
+
+  .form-check .form-check-input {
+    float: none;
+    margin: 0;
+    flex: none;
+  }
+
+  .form-check-label {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .form-check-input {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #fff no-repeat center / 12px 12px;
+    border: 1.5px solid #cfc7ba;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s,
+      background-position 0.2s ease;
+
+    &:hover {
+      border-color: #1d4ed8;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .form-check-input[type='checkbox'] {
+    border-radius: 5px;
+
+    &:checked {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    &:indeterminate {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+  }
+
+  .form-check-input[type='radio'] {
+    border-radius: 50%;
+
+    &:checked {
+      border-color: #1d4ed8;
+      background-color: #fff;
+      box-shadow: inset 0 0 0 4px #fff;
+      background-image: radial-gradient(circle, #1d4ed8 0 4px, transparent 4.5px);
+      background-size: 100% 100%;
+    }
+
+    &:checked:focus-visible {
+      box-shadow:
+        inset 0 0 0 4px #fff,
+        0 0 0 3px rgba(29, 78, 216, 0.25);
+    }
+  }
+
+  // Toggle switch: pill track with a sliding white knob.
+  .form-switch {
+    padding-left: 0;
+
+    .form-check-input {
+      width: 38px;
+      height: 22px;
+      border: none;
+      border-radius: 999px;
+      background-color: #d6d1c9;
+      background-image: radial-gradient(circle, #fff 0 8px, transparent 8.5px);
+      background-size: 22px 22px;
+      background-position: left center;
+
+      &:hover {
+        background-color: #c8c1b6;
+      }
+
+      &:checked {
+        background-color: #1d4ed8;
+        background-image: radial-gradient(circle, #fff 0 8px, transparent 8.5px);
+        background-position: right center;
+      }
+
+      &:checked:hover {
+        background-color: #1e40af;
+      }
+    }
+  }
+
+  .card {
+    --bs-card-bg: #ffffff;
+    --bs-card-cap-bg: #ffffff;
+  }
+
+  .border-dashed {
+    border-style: dashed !important;
+  }
+
+  /* ng-select (Chosen-style searchable selects) */
+  .ng-select .ng-select-container {
+    min-height: 38px;
+    border-color: var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+  }
+
+  .ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container,
+  .ng-select.ng-select-focused > .ng-select-container {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.2);
+  }
+
+  .ng-select.is-invalid .ng-select-container {
+    border-color: var(--bs-form-invalid-border-color);
+  }
+
+  .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 999px;
+    padding-inline: 0.15rem;
+  }
+
+  .ng-select.ng-select-multiple
+    .ng-select-container
+    .ng-value-container
+    .ng-value
+    .ng-value-icon.left {
+    border-right-color: #bfdbfe;
+  }
+
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+    background: #eff6ff;
+    color: #1c1917;
+  }
+
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected,
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
+    background: #dbeafe;
+    color: #1c1917;
+  }
+
+  // Deleted products: faded, but the action buttons stay clear.
+  .ag-row.row-deleted .ag-cell:not([col-id='actions']) {
+    opacity: 0.5;
+  }
+
+  /* Picture column in the AG Grid tables (see shared/grid.ts) */
+  .grid-thumb {
+    width: 44px;
+    height: 44px;
+    margin-top: 8px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f7f5f1;
+  }
+
+  /* ng-bootstrap datepicker / timepicker */
+  .ngb-dp-weekday {
+    color: #78716c !important;
+    font-style: normal !important;
+    font-weight: 600;
+  }
+
+  .ngb-dp-arrow-btn,
+  .ngb-dp-navigation-chevron {
+    color: #1e40af;
+  }
+
+  ngb-timepicker .ngb-tp-input {
+    width: 3.5rem;
+  }
+
+  /* Wide offcanvas for the add / edit product form */
+  .smp-offcanvas-xl {
+    --bs-offcanvas-width: min(1040px, 100vw);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .smp-offcanvas-lg {
+    --bs-offcanvas-width: min(680px, 100vw);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .smp-admin-menu {
+    --bs-offcanvas-width: 260px;
+    --bs-offcanvas-bg: #1c1917;
+  }
+
+  /* SweetAlert2 */
+  .swal2-popup {
+    font-family: var(--bs-body-font-family);
+    border-radius: 0.9rem;
+  }
+}

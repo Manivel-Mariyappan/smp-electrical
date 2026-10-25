@@ -1,0 +1,414 @@
+<div class="offcanvas-header border-bottom bg-white">
+  <div>
+    <h2 class="offcanvas-title h5 mb-0" id="product-form-title">
+      {{ product ? 'Edit product' : 'Add new product' }}
+    </h2>
+    @if (product) {
+      <small class="text-body-secondary">{{ product.code }}</small>
+    }
+  </div>
+  <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+</div>
+
+<form class="offcanvas-body" [formGroup]="form" (ngSubmit)="save()" id="product-form" novalidate>
+  <div class="row g-3">
+    <div class="col-xl-7">
+      <admin-card
+        heading="Basic details"
+        subtitle="Name, code and description"
+        icon="◆"
+        [required]="true"
+      >
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label" for="pf-name">
+              Product name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              id="pf-name"
+              class="form-control"
+              formControlName="name"
+              placeholder="Enter product name"
+              [class.is-invalid]="invalid('name')"
+            />
+            <div class="invalid-feedback">Product name is required.</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="pf-code">
+              Product code
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              id="pf-code"
+              class="form-control text-uppercase"
+              formControlName="code"
+              placeholder="Enter product code, e.g. SMP-SW-104"
+              [class.is-invalid]="invalid('code')"
+            />
+            <div class="invalid-feedback">Letters, numbers and dashes only.</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="pf-slug">
+              URL slug
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              id="pf-slug"
+              class="form-control"
+              formControlName="slug"
+              placeholder="Auto-filled from the product name"
+              [class.is-invalid]="invalid('slug')"
+            />
+            <div class="form-text">/products/{{ form.controls.slug.value || '...' }}</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="pf-desc">Description</label>
+            <textarea
+              id="pf-desc"
+              class="form-control"
+              rows="3"
+              formControlName="description"
+              placeholder="Enter a short description for the product page"
+            ></textarea>
+          </div>
+        </div>
+      </admin-card>
+
+      <admin-card heading="Category & brand" icon="▦" [required]="true">
+        <div class="row g-3">
+          <div class="col-sm-7">
+            <label class="form-label" for="pf-cats">
+              Category
+              <span class="text-danger">*</span>
+            </label>
+            <ng-select
+              labelForId="pf-cats"
+              formControlName="categories"
+              [items]="categories"
+              bindLabel="name"
+              bindValue="slug"
+              [multiple]="true"
+              [closeOnSelect]="false"
+              placeholder="Select one or more categories"
+              [class.is-invalid]="invalid('categories')"
+            />
+            @if (invalid('categories')) {
+              <div class="invalid-feedback d-block">Choose at least one category.</div>
+            }
+          </div>
+          <div class="col-sm-5">
+            <label class="form-label" for="pf-brand">
+              Brand
+              <span class="text-danger">*</span>
+            </label>
+            <ng-select
+              labelForId="pf-brand"
+              formControlName="brand"
+              [items]="brands()"
+              [addTag]="addBrand"
+              addTagText="Add brand"
+              placeholder="Select or type a brand"
+              [class.is-invalid]="invalid('brand')"
+            />
+            @if (invalid('brand')) {
+              <div class="invalid-feedback d-block">Choose a brand.</div>
+            }
+          </div>
+        </div>
+      </admin-card>
+
+      <admin-card heading="Pricing" subtitle="Prices in rupees, including GST" icon="₹">
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <label class="form-label" for="pf-mrp">MRP</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input
+                id="pf-mrp"
+                class="form-control"
+                type="text"
+                formControlName="mrp"
+                appNumbersOnly
+                [decimals]="2"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label" for="pf-price">Selling price</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input
+                id="pf-price"
+                class="form-control"
+                type="text"
+                formControlName="price"
+                appNumbersOnly
+                [decimals]="2"
+                placeholder="0.00"
+                [class.is-invalid]="priceAboveMrp()"
+              />
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label" for="pf-unit">Sold</label>
+            <ng-select
+              labelForId="pf-unit"
+              formControlName="unit"
+              [items]="units"
+              bindLabel="label"
+              bindValue="value"
+              [clearable]="false"
+              [searchable]="false"
+              placeholder="Select unit"
+            />
+          </div>
+        </div>
+        @if (priceAboveMrp()) {
+          <div class="alert alert-warning py-2 mt-3 mb-0">
+            The selling price is higher than the MRP.
+          </div>
+        } @else if (discount(); as d) {
+          <div class="alert alert-success py-2 mt-3 mb-0">Customers see {{ d }}% off.</div>
+        }
+        <div card-footer>Leave the selling price empty to show "Ask for price" on the website.</div>
+      </admin-card>
+
+      <admin-card
+        heading="Specifications"
+        subtitle="Shown as a table on the product page"
+        icon="☰"
+      >
+        <button
+          card-actions
+          type="button"
+          class="btn btn-sm btn-outline-primary"
+          (click)="addSpec()"
+        >
+          + Add row
+        </button>
+        <div formArrayName="specs" class="vstack gap-2">
+          @for (row of form.controls.specs.controls; track row; let i = $index) {
+            <div [formGroupName]="i" class="input-group">
+              <input
+                class="form-control"
+                formControlName="label"
+                placeholder="Enter name, e.g. Wattage"
+                aria-label="Specification name"
+              />
+              <input
+                class="form-control"
+                formControlName="value"
+                placeholder="Enter value, e.g. 9W"
+                aria-label="Specification value"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-danger"
+                (click)="removeSpec(i)"
+                aria-label="Remove row"
+              >
+                ✕
+              </button>
+            </div>
+          } @empty {
+            <p class="text-body-secondary mb-0">No specifications added.</p>
+          }
+        </div>
+        <div card-footer>Empty rows are ignored when saving.</div>
+      </admin-card>
+
+      <admin-card heading="Photos" subtitle="The first photo is the main image" icon="▣">
+        <label card-actions class="btn btn-sm btn-primary mb-0">
+          @if (uploading()) {
+            <span class="spinner-border spinner-border-sm me-1"></span>
+          }
+          Upload photos
+          <input
+            #file
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+            multiple
+            hidden
+            (change)="upload(file)"
+          />
+        </label>
+
+        @if (images().length) {
+          <div class="images mb-3">
+            @for (src of images(); track src + $index; let i = $index; let last = $last) {
+              <figure>
+                <img [src]="assetUrl(src)" [alt]="'Photo ' + (i + 1)" />
+                <figcaption class="p-1">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-light py-0"
+                    (click)="moveImage(i, -1)"
+                    [disabled]="i === 0"
+                    aria-label="Move left"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-light py-0 text-danger"
+                    (click)="removeImage(i)"
+                    aria-label="Remove photo"
+                  >
+                    ✕
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-light py-0"
+                    (click)="moveImage(i, 1)"
+                    [disabled]="last"
+                    aria-label="Move right"
+                  >
+                    →
+                  </button>
+                </figcaption>
+              </figure>
+            }
+          </div>
+        } @else {
+          <div class="text-center text-body-secondary border border-dashed rounded-3 p-4 mb-3">
+            No photos yet
+          </div>
+        }
+
+        <div class="input-group input-group-sm">
+          <input
+            #path
+            class="form-control"
+            placeholder="Or enter an image path, e.g. images/smp-sw-104.webp"
+            (keydown.enter)="$event.preventDefault(); addImagePath(path)"
+          />
+          <button type="button" class="btn btn-outline-secondary" (click)="addImagePath(path)">
+            Add path
+          </button>
+        </div>
+      </admin-card>
+    </div>
+
+    <div class="col-xl-5">
+      <admin-card heading="Preview" subtitle="How the price looks on the website" icon="◉">
+        <div class="preview">
+          <div class="preview-img">
+            @if (preview().image; as img) {
+              <img [src]="img" alt="" />
+            } @else {
+              <span>No photo</span>
+            }
+          </div>
+          <div>
+            <div class="preview-brand">{{ preview().brand }}</div>
+            <div class="preview-name">{{ preview().name }}</div>
+            <div class="preview-price">
+              {{ preview().price }}
+              @if (preview().mrp; as m) {
+                <s>MRP {{ m }}</s>
+              }
+              @if (discount(); as d) {
+                <span class="badge text-bg-warning">{{ d }}% off</span>
+              }
+            </div>
+            <div class="small text-body-secondary">{{ preview().unit }}</div>
+          </div>
+        </div>
+      </admin-card>
+
+      <admin-card heading="Stock" icon="▤">
+        <div class="row g-3">
+          <div class="col-sm-7">
+            <label class="form-label" for="pf-stock">Stock status</label>
+            <ng-select
+              labelForId="pf-stock"
+              formControlName="stockStatus"
+              [items]="stockStatuses"
+              [clearable]="false"
+              [searchable]="false"
+              placeholder="Select stock status"
+            />
+          </div>
+          <div class="col-sm-5">
+            <label class="form-label" for="pf-qty">Quantity</label>
+            <input
+              id="pf-qty"
+              class="form-control"
+              type="text"
+              formControlName="quantity"
+              appNumbersOnly
+              [decimals]="0"
+              placeholder="0"
+            />
+          </div>
+        </div>
+      </admin-card>
+
+      <admin-card heading="Visibility" subtitle="Where this product appears" icon="◎">
+        <div class="vstack gap-2">
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="pf-published"
+              formControlName="published"
+            />
+            <label class="form-check-label" for="pf-published">Published on website</label>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="pf-offer"
+              formControlName="onOffer"
+            />
+            <label class="form-check-label" for="pf-offer">Show in deals & offers</label>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="pf-new"
+              formControlName="isNew"
+            />
+            <label class="form-check-label" for="pf-new">New arrival</label>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="pf-featured"
+              formControlName="isFeatured"
+            />
+            <label class="form-check-label" for="pf-featured">Featured</label>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="pf-demo"
+              formControlName="demo"
+            />
+            <label class="form-check-label" for="pf-demo">Demo / sample item</label>
+          </div>
+        </div>
+      </admin-card>
+    </div>
+  </div>
+</form>
+
+<div class="border-top bg-white p-3 d-flex justify-content-end gap-2">
+  <button type="button" class="btn btn-outline-secondary" (click)="offcanvas.dismiss()">
+    Cancel
+  </button>
+  <button type="submit" form="product-form" class="btn btn-primary px-4">
+    {{ product ? 'Update product' : 'Add product' }}
+  </button>
+</div>

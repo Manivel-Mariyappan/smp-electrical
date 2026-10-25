@@ -1,0 +1,101 @@
+<header class="head">
+  <div class="container">
+    <p class="eyebrow">Contact Us</p>
+    <h1 class="display">
+      Visit the
+      <span class="accent-text">shop</span>
+    </h1>
+    <p class="lead">
+      Visit us, call, or send your list on WhatsApp. We will reply with prices and availability.
+    </p>
+  </div>
+</header>
+
+@if (settings(); as s) {
+  <section class="container grid">
+    <div class="details">
+      <div class="item">
+        <app-icon name="pin" />
+        <div>
+          <h2>Address</h2>
+          <p>{{ fullAddress() }}</p>
+          <a class="link-arrow" [href]="directionsUrl()" target="_blank" rel="noopener">
+            Get directions
+          </a>
+        </div>
+      </div>
+
+      @if (s.phone) {
+        <div class="item">
+          <app-icon name="phone" />
+          <div>
+            <h2>Phone</h2>
+            <p>
+              <a [href]="'tel:' + s.phone">{{ s.phone }}</a>
+            </p>
+          </div>
+        </div>
+      }
+
+      <div class="item">
+        <app-icon name="whatsapp" />
+        <div>
+          <h2>WhatsApp</h2>
+          @if (whatsappConfigured()) {
+            <p>{{ whatsappDisplay() }}</p>
+            <app-whatsapp-button [message]="message()" label="Chat on WhatsApp" [small]="true" />
+          } @else {
+            <p>WhatsApp enquiries are coming soon. Please call or visit us.</p>
+          }
+        </div>
+      </div>
+
+      @if (s.email) {
+        <div class="item">
+          <app-icon name="mail" />
+          <div>
+            <h2>Email</h2>
+            <p>
+              <a [href]="'mailto:' + s.email">{{ s.email }}</a>
+            </p>
+          </div>
+        </div>
+      }
+
+      <div class="item">
+        <app-icon name="clock" />
+        <div>
+          <h2>Opening hours</h2>
+          <dl class="hours">
+            @for (h of s.openingHours; track h.days) {
+              <div>
+                <dt>{{ h.days }}</dt>
+                <dd>{{ h.hours }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </div>
+
+      @if (s.directions) {
+        <div class="item">
+          <app-icon name="pin" />
+          <div>
+            <h2>Finding us</h2>
+            <p class="pre">{{ s.directions }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="map">
+      <iframe
+        [src]="mapUrl()"
+        [title]="'Map showing ' + s.shopName"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+}

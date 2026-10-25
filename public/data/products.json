@@ -1,0 +1,958 @@
+[
+  {
+    "id": "smp-wr-101",
+    "slug": "fr-house-wire-15-sq-mm-90-m",
+    "code": "SMP-WR-101",
+    "name": "FR House Wire 1.5 sq mm (90 m)",
+    "description": "Flame-retardant single-core copper wire for lights and switch points.",
+    "categories": [
+      "wires-cables"
+    ],
+    "brand": "VoltPro",
+    "mrp": 2150,
+    "price": 1790,
+    "unit": "coil",
+    "specs": [
+      {
+        "label": "Size",
+        "value": "1.5 sq mm"
+      },
+      {
+        "label": "Length",
+        "value": "90 m"
+      },
+      {
+        "label": "Conductor",
+        "value": "Copper"
+      },
+      {
+        "label": "Insulation",
+        "value": "FR PVC"
+      }
+    ],
+    "images": [
+      "demo/products/wire-red.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": true,
+    "isFeatured": true,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-24"
+  },
+  {
+    "id": "smp-wr-102",
+    "slug": "fr-house-wire-25-sq-mm-90-m",
+    "code": "SMP-WR-102",
+    "name": "FR House Wire 2.5 sq mm (90 m)",
+    "description": "For socket and appliance circuits.",
+    "categories": [
+      "wires-cables"
+    ],
+    "brand": "VoltPro",
+    "mrp": 3350,
+    "price": 2890,
+    "unit": "coil",
+    "specs": [
+      {
+        "label": "Size",
+        "value": "2.5 sq mm"
+      },
+      {
+        "label": "Length",
+        "value": "90 m"
+      },
+      {
+        "label": "Conductor",
+        "value": "Copper"
+      },
+      {
+        "label": "Insulation",
+        "value": "FR PVC"
+      }
+    ],
+    "images": [
+      "demo/products/wire-blue.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": true,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-23"
+  },
+  {
+    "id": "smp-wr-103",
+    "slug": "fr-house-wire-4-sq-mm-90-m",
+    "code": "SMP-WR-103",
+    "name": "FR House Wire 4 sq mm (90 m)",
+    "description": "For AC, geyser and heavy appliance lines.",
+    "categories": [
+      "wires-cables"
+    ],
+    "brand": "VoltPro",
+    "mrp": 5390,
+    "price": 4790,
+    "unit": "coil",
+    "specs": [
+      {
+        "label": "Size",
+        "value": "4 sq mm"
+      },
+      {
+        "label": "Length",
+        "value": "90 m"
+      },
+      {
+        "label": "Conductor",
+        "value": "Copper"
+      }
+    ],
+    "images": [
+      "demo/products/wire-yellow.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-22"
+  },
+  {
+    "id": "smp-wr-104",
+    "slug": "earth-wire-1-sq-mm-90-m",
+    "code": "SMP-WR-104",
+    "name": "Earth Wire 1 sq mm (90 m)",
+    "description": "Green earthing wire for safe installations.",
+    "categories": [
+      "wires-cables"
+    ],
+    "brand": "VoltPro",
+    "mrp": 1450,
+    "price": 1250,
+    "unit": "coil",
+    "specs": [
+      {
+        "label": "Size",
+        "value": "1 sq mm"
+      },
+      {
+        "label": "Length",
+        "value": "90 m"
+      },
+      {
+        "label": "Colour",
+        "value": "Green"
+      }
+    ],
+    "images": [
+      "demo/products/wire-green.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-21"
+  },
+  {
+    "id": "smp-sw-101",
+    "slug": "6a-one-way-modular-switch",
+    "code": "SMP-SW-101",
+    "name": "6A One-Way Modular Switch",
+    "description": "Smooth-action modular switch with a matte white finish.",
+    "categories": [
+      "switches-sockets"
+    ],
+    "brand": "BrightLite",
+    "mrp": 65,
+    "price": 52,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "6A"
+      },
+      {
+        "label": "Type",
+        "value": "One-way"
+      },
+      {
+        "label": "Module",
+        "value": "1M"
+      },
+      {
+        "label": "Colour",
+        "value": "White"
+      }
+    ],
+    "images": [
+      "demo/products/switch.svg"
+    ],
+    "stockStatus": "Low stock",
+    "quantity": 4,
+    "isNew": false,
+    "isFeatured": true,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-20"
+  },
+  {
+    "id": "smp-sw-102",
+    "slug": "6a-3-pin-modular-socket",
+    "code": "SMP-SW-102",
+    "name": "6A 3-Pin Modular Socket",
+    "description": "Child-safe shuttered socket for everyday appliances.",
+    "categories": [
+      "switches-sockets"
+    ],
+    "brand": "BrightLite",
+    "mrp": 120,
+    "price": 96,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "6A"
+      },
+      {
+        "label": "Pins",
+        "value": "3"
+      },
+      {
+        "label": "Module",
+        "value": "2M"
+      },
+      {
+        "label": "Shutter",
+        "value": "Yes"
+      }
+    ],
+    "images": [
+      "demo/products/socket.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-19"
+  },
+  {
+    "id": "smp-sw-103",
+    "slug": "16a-power-socket-with-switch",
+    "code": "SMP-SW-103",
+    "name": "16A Power Socket with Switch",
+    "description": "For geysers, ACs and heavy appliances.",
+    "categories": [
+      "switches-sockets"
+    ],
+    "brand": "BrightLite",
+    "mrp": 290,
+    "price": 245,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "16A"
+      },
+      {
+        "label": "Pins",
+        "value": "3"
+      },
+      {
+        "label": "Module",
+        "value": "3M"
+      }
+    ],
+    "images": [
+      "demo/products/socket.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": true,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-18"
+  },
+  {
+    "id": "smp-lt-101",
+    "slug": "led-bulb-9w-cool-day-light",
+    "code": "SMP-LT-101",
+    "name": "LED Bulb 9W Cool Day Light",
+    "description": "Bright, energy-saving bulb for homes and shops.",
+    "categories": [
+      "lighting"
+    ],
+    "brand": "BrightLite",
+    "mrp": 140,
+    "price": 99,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Wattage",
+        "value": "9W"
+      },
+      {
+        "label": "Colour",
+        "value": "6500K Cool White"
+      },
+      {
+        "label": "Base",
+        "value": "B22"
+      },
+      {
+        "label": "Life",
+        "value": "25,000 hrs"
+      }
+    ],
+    "images": [
+      "demo/products/bulb.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": true,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-17"
+  },
+  {
+    "id": "smp-lt-102",
+    "slug": "led-batten-20w-4-ft",
+    "code": "SMP-LT-102",
+    "name": "LED Batten 20W (4 ft)",
+    "description": "Slim tube light with even, flicker-free light.",
+    "categories": [
+      "lighting"
+    ],
+    "brand": "BrightLite",
+    "mrp": 450,
+    "price": 349,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Wattage",
+        "value": "20W"
+      },
+      {
+        "label": "Length",
+        "value": "4 ft"
+      },
+      {
+        "label": "Colour",
+        "value": "Cool White"
+      }
+    ],
+    "images": [
+      "demo/products/tube.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": true,
+    "isFeatured": false,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-16"
+  },
+  {
+    "id": "smp-fn-101",
+    "slug": "ceiling-fan-1200-mm-white",
+    "code": "SMP-FN-101",
+    "name": "Ceiling Fan 1200 mm (White)",
+    "description": "High-speed ceiling fan with a dust-resistant finish.",
+    "categories": [
+      "fans"
+    ],
+    "brand": "AirMax",
+    "mrp": 2690,
+    "price": 2190,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Sweep",
+        "value": "1200 mm"
+      },
+      {
+        "label": "Speed",
+        "value": "380 RPM"
+      },
+      {
+        "label": "Power",
+        "value": "72W"
+      },
+      {
+        "label": "Warranty",
+        "value": "2 years"
+      }
+    ],
+    "images": [
+      "demo/products/fan-white.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": true,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-15"
+  },
+  {
+    "id": "smp-fn-102",
+    "slug": "ceiling-fan-1200-mm-brown",
+    "code": "SMP-FN-102",
+    "name": "Ceiling Fan 1200 mm (Brown)",
+    "description": "Decorative ceiling fan in a wood-tone finish.",
+    "categories": [
+      "fans"
+    ],
+    "brand": "AirMax",
+    "mrp": 2890,
+    "price": 2390,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Sweep",
+        "value": "1200 mm"
+      },
+      {
+        "label": "Speed",
+        "value": "370 RPM"
+      },
+      {
+        "label": "Power",
+        "value": "70W"
+      }
+    ],
+    "images": [
+      "demo/products/fan-brown.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": true,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-14"
+  },
+  {
+    "id": "smp-mc-101",
+    "slug": "mcb-16a-single-pole-c-curve",
+    "code": "SMP-MC-101",
+    "name": "MCB 16A Single Pole C Curve",
+    "description": "Protects circuits from overload and short circuit.",
+    "categories": [
+      "mcb-db"
+    ],
+    "brand": "SafeTrip",
+    "mrp": 260,
+    "price": 199,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "16A"
+      },
+      {
+        "label": "Poles",
+        "value": "SP"
+      },
+      {
+        "label": "Curve",
+        "value": "C"
+      },
+      {
+        "label": "Breaking capacity",
+        "value": "10 kA"
+      }
+    ],
+    "images": [
+      "demo/products/mcb.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": true,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-13"
+  },
+  {
+    "id": "smp-mc-102",
+    "slug": "rccb-40a-double-pole-30-ma",
+    "code": "SMP-MC-102",
+    "name": "RCCB 40A Double Pole 30 mA",
+    "description": "Protects people from electric shock due to earth leakage.",
+    "categories": [
+      "mcb-db"
+    ],
+    "brand": "SafeTrip",
+    "mrp": 2350,
+    "price": 1890,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "40A"
+      },
+      {
+        "label": "Poles",
+        "value": "DP"
+      },
+      {
+        "label": "Sensitivity",
+        "value": "30 mA"
+      }
+    ],
+    "images": [
+      "demo/products/mcb-red.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-12"
+  },
+  {
+    "id": "smp-ex-101",
+    "slug": "extension-board-4-socket-switch",
+    "code": "SMP-EX-101",
+    "name": "Extension Board 4 Socket + Switch",
+    "description": "Spike-guarded extension board with an indicator switch.",
+    "categories": [
+      "extension-boards"
+    ],
+    "brand": "PowerPro",
+    "mrp": 499,
+    "price": 379,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Sockets",
+        "value": "4"
+      },
+      {
+        "label": "Cable",
+        "value": "2 m"
+      },
+      {
+        "label": "Rating",
+        "value": "6A"
+      },
+      {
+        "label": "Surge protection",
+        "value": "Yes"
+      }
+    ],
+    "images": [
+      "demo/products/extension.svg"
+    ],
+    "stockStatus": "Low stock",
+    "quantity": 4,
+    "isNew": true,
+    "isFeatured": false,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-11"
+  },
+  {
+    "id": "smp-pl-101",
+    "slug": "upvc-pipe-1-inch-3-m",
+    "code": "SMP-PL-101",
+    "name": "uPVC Pipe 1 inch (3 m)",
+    "description": "Lead-free uPVC pipe for cold water lines.",
+    "categories": [
+      "plumbing"
+    ],
+    "brand": "FlowLine",
+    "mrp": 420,
+    "price": 355,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Size",
+        "value": "1 inch"
+      },
+      {
+        "label": "Length",
+        "value": "3 m"
+      },
+      {
+        "label": "Class",
+        "value": "SCH 40"
+      }
+    ],
+    "images": [
+      "demo/products/pipe.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-10"
+  },
+  {
+    "id": "smp-pl-102",
+    "slug": "cpvc-pipe-34-inch-3-m",
+    "code": "SMP-PL-102",
+    "name": "CPVC Pipe 3/4 inch (3 m)",
+    "description": "CPVC pipe suitable for hot and cold water.",
+    "categories": [
+      "plumbing"
+    ],
+    "brand": "FlowLine",
+    "mrp": 560,
+    "price": 480,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Size",
+        "value": "3/4 inch"
+      },
+      {
+        "label": "Length",
+        "value": "3 m"
+      },
+      {
+        "label": "Use",
+        "value": "Hot & cold water"
+      }
+    ],
+    "images": [
+      "demo/products/pipe-cpvc.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": true,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-09"
+  },
+  {
+    "id": "smp-tp-101",
+    "slug": "brass-bib-cock-with-flange",
+    "code": "SMP-TP-101",
+    "name": "Brass Bib Cock with Flange",
+    "description": "Long-lasting chrome-plated brass tap for kitchens and bathrooms.",
+    "categories": [
+      "taps-sanitary"
+    ],
+    "brand": "AquaPure",
+    "mrp": 890,
+    "price": 690,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Brass"
+      },
+      {
+        "label": "Finish",
+        "value": "Chrome"
+      },
+      {
+        "label": "Size",
+        "value": "15 mm"
+      }
+    ],
+    "images": [
+      "demo/products/tap.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": true,
+    "isFeatured": false,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-08"
+  },
+  {
+    "id": "smp-ht-101",
+    "slug": "claw-hammer-500-g",
+    "code": "SMP-HT-101",
+    "name": "Claw Hammer 500 g",
+    "description": "Balanced claw hammer with a shock-absorbing grip.",
+    "categories": [
+      "hand-tools"
+    ],
+    "brand": "ToughGrip",
+    "mrp": 420,
+    "price": 349,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Weight",
+        "value": "500 g"
+      },
+      {
+        "label": "Handle",
+        "value": "Fibreglass"
+      }
+    ],
+    "images": [
+      "demo/products/hammer.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-07"
+  },
+  {
+    "id": "smp-ht-102",
+    "slug": "screwdriver-set-6-pcs",
+    "code": "SMP-HT-102",
+    "name": "Screwdriver Set (6 pcs)",
+    "description": "Insulated screwdrivers for electrical work.",
+    "categories": [
+      "hand-tools"
+    ],
+    "brand": "ToughGrip",
+    "mrp": 390,
+    "price": 299,
+    "unit": "set",
+    "specs": [
+      {
+        "label": "Pieces",
+        "value": "6"
+      },
+      {
+        "label": "Tips",
+        "value": "Flat & Phillips"
+      },
+      {
+        "label": "Tested",
+        "value": "1000V"
+      }
+    ],
+    "images": [
+      "demo/products/screwdriver.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": true,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-06"
+  },
+  {
+    "id": "smp-pt-101",
+    "slug": "impact-drill-13-mm-600w",
+    "code": "SMP-PT-101",
+    "name": "Impact Drill 13 mm 600W",
+    "description": "Drill for wood, metal and masonry with hammer mode.",
+    "categories": [
+      "power-tools"
+    ],
+    "brand": "PowerPro",
+    "mrp": 3990,
+    "price": 2990,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Power",
+        "value": "600W"
+      },
+      {
+        "label": "Chuck",
+        "value": "13 mm"
+      },
+      {
+        "label": "Speed",
+        "value": "0-2800 RPM"
+      }
+    ],
+    "images": [
+      "demo/products/drill.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": true,
+    "isFeatured": true,
+    "onOffer": true,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-05"
+  },
+  {
+    "id": "smp-fs-101",
+    "slug": "wood-screws-1-inch-box-of-100",
+    "code": "SMP-FS-101",
+    "name": "Wood Screws 1 inch (Box of 100)",
+    "description": "Self-tapping wood screws for furniture and fittings.",
+    "categories": [
+      "fasteners"
+    ],
+    "brand": "FixIt",
+    "mrp": 160,
+    "price": 125,
+    "unit": "box",
+    "specs": [
+      {
+        "label": "Size",
+        "value": "1 inch"
+      },
+      {
+        "label": "Quantity",
+        "value": "100"
+      },
+      {
+        "label": "Finish",
+        "value": "Zinc plated"
+      }
+    ],
+    "images": [
+      "demo/products/screw.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-04"
+  },
+  {
+    "id": "smp-pa-101",
+    "slug": "interior-emulsion-4-l-blue",
+    "code": "SMP-PA-101",
+    "name": "Interior Emulsion 4 L (Blue)",
+    "description": "Washable interior wall paint.",
+    "categories": [
+      "paints-adhesives"
+    ],
+    "brand": "ColorCoat",
+    "mrp": 1890,
+    "price": 1590,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Volume",
+        "value": "4 L"
+      },
+      {
+        "label": "Finish",
+        "value": "Matt"
+      },
+      {
+        "label": "Coverage",
+        "value": "50-60 sq ft per L"
+      }
+    ],
+    "images": [
+      "demo/products/paint-blue.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-03"
+  },
+  {
+    "id": "smp-pa-102",
+    "slug": "wall-primer-4-l-white",
+    "code": "SMP-PA-102",
+    "name": "Wall Primer 4 L (White)",
+    "description": "Primer for better paint adhesion and finish.",
+    "categories": [
+      "paints-adhesives"
+    ],
+    "brand": "ColorCoat",
+    "mrp": 990,
+    "price": 820,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Volume",
+        "value": "4 L"
+      },
+      {
+        "label": "Use",
+        "value": "Interior walls"
+      }
+    ],
+    "images": [
+      "demo/products/paint-white.svg"
+    ],
+    "stockStatus": "Low stock",
+    "quantity": 4,
+    "isNew": false,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-02"
+  },
+  {
+    "id": "smp-pa-103",
+    "slug": "multi-purpose-adhesive-1-kg",
+    "code": "SMP-PA-103",
+    "name": "Multi-purpose Adhesive 1 kg",
+    "description": "Strong white adhesive for carpentry and laminate work.",
+    "categories": [
+      "paints-adhesives"
+    ],
+    "brand": "FixIt",
+    "mrp": 380,
+    "price": 320,
+    "unit": "piece",
+    "specs": [
+      {
+        "label": "Weight",
+        "value": "1 kg"
+      },
+      {
+        "label": "Use",
+        "value": "Wood, laminate, board"
+      }
+    ],
+    "images": [
+      "demo/products/adhesive.svg"
+    ],
+    "stockStatus": "In stock",
+    "quantity": 25,
+    "isNew": true,
+    "isFeatured": false,
+    "onOffer": false,
+    "published": true,
+    "demo": true,
+    "createdAt": "2026-10-01"
+  }
+]

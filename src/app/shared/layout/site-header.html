@@ -1,0 +1,75 @@
+<div class="main container">
+  <a routerLink="/" class="brand" aria-label="SMP Electricals and Hardware, home">
+    <img class="mark" src="favicon.svg" alt="" width="40" height="40" />
+    <span class="name">
+      SMP Electricals
+      <span>& Hardware</span>
+    </span>
+  </a>
+
+  <form class="search" role="search" (submit)="$event.preventDefault(); search(q.value)">
+    <app-icon name="search" [size]="18" />
+    <label class="visually-hidden" for="site-search">Search products</label>
+    <input #q id="site-search" type="search" placeholder="Search wires, switches, fans, tools" />
+    <button type="submit" class="btn btn-primary btn-sm">Search</button>
+  </form>
+
+  <nav class="links" aria-label="Main">
+    @for (link of links; track link.label) {
+      <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+    }
+  </nav>
+
+  <div class="actions">
+    @if (enquireHref(); as href) {
+      <a class="btn btn-whatsapp btn-sm enquire" [href]="href" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" [size]="16" />
+        <span>WhatsApp</span>
+      </a>
+    }
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggle()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="24" />
+    </button>
+  </div>
+</div>
+
+<nav class="cats" aria-label="Product categories">
+  <div class="container cats-row">
+    @for (c of categories; track c.slug) {
+      <a
+        [routerLink]="['/products']"
+        [queryParams]="{ category: c.slug }"
+        routerLinkActive="active"
+      >
+        {{ c.name }}
+      </a>
+    }
+  </div>
+</nav>
+
+<div id="mobile-menu" class="mobile-menu" [attr.inert]="menuOpen() ? null : ''">
+  <form class="search m-search" role="search" (submit)="$event.preventDefault(); search(mq.value)">
+    <app-icon name="search" [size]="18" />
+    <label class="visually-hidden" for="mobile-search">Search products</label>
+    <input #mq id="mobile-search" type="search" placeholder="Search products" />
+  </form>
+  <nav aria-label="Mobile">
+    <a routerLink="/">Home</a>
+    @for (link of links; track link.label) {
+      <a [routerLink]="link.path">{{ link.label }}</a>
+    }
+  </nav>
+  @if (enquireHref(); as href) {
+    <a class="btn btn-whatsapp" [href]="href" target="_blank" rel="noopener">
+      <app-icon name="whatsapp" />
+      Order on WhatsApp
+    </a>
+  }
+</div>

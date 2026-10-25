@@ -1,0 +1,222 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge">
+        <app-icon name="bolt" [size]="14" />
+        Electrical · Plumbing · Tools · Hardware
+      </span>
+      <h1 class="display">
+        Everything for your
+        <span class="accent">home and site</span>
+        under one roof
+      </h1>
+      <p class="lead">
+        Wires, switches, lights, fans, MCBs, pipes, taps and tools from trusted brands. Check prices
+        here and order on WhatsApp.
+      </p>
+      <form class="hero-search" role="search" (submit)="$event.preventDefault(); search(q.value)">
+        <app-icon name="search" [size]="20" />
+        <label class="visually-hidden" for="hero-search">Search products</label>
+        <input #q id="hero-search" type="search" placeholder="What do you need today?" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <ul class="stats">
+        <li>
+          <strong>{{ productCount() }}+</strong>
+          products
+        </li>
+        <li>
+          <strong>{{ categories.length }}</strong>
+          categories
+        </li>
+        <li>
+          <strong>{{ brands().length }}</strong>
+          brands
+        </li>
+      </ul>
+    </div>
+    <app-quick-enquiry heading="Send us your shopping list" />
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="container section">
+  <div class="section-head">
+    <h2>Shop by category</h2>
+    <a class="link-arrow" routerLink="/products">All products</a>
+  </div>
+  <div class="cats">
+    @for (c of categories; track c.slug) {
+      <a class="cat" routerLink="/products" [queryParams]="{ category: c.slug }">
+        <img [src]="assetUrl(categoryIcon(c.slug))" alt="" width="72" height="72" loading="lazy" />
+        <span>{{ c.name }}</span>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- Offers -->
+@if (offers().length) {
+  <section class="container">
+    <div class="section-head">
+      <div>
+        <h2>Offers & deals</h2>
+        <p class="lead">Limited-period prices on popular items</p>
+      </div>
+      <a class="link-arrow" routerLink="/offers">All offers</a>
+    </div>
+    <div class="offers">
+      @for (o of offers(); track o.id) {
+        <app-offer-banner [offer]="o" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Deals -->
+@if (deals().length) {
+  <section class="container section">
+    <div class="section-head">
+      <div>
+        <h2>Deals of the week</h2>
+        <p class="lead">Best prices on items in our current offers</p>
+      </div>
+      <a class="link-arrow" routerLink="/products" [queryParams]="{ offers: 1 }">See all deals</a>
+    </div>
+    <div class="grid">
+      @for (p of deals(); track p.id) {
+        <app-product-card [product]="p" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Brands -->
+@if (brands().length) {
+  <section class="section bg-surface">
+    <div class="container">
+      <div class="section-head">
+        <h2>Shop by brand</h2>
+      </div>
+      <div class="brands">
+        @for (b of brands(); track b.id) {
+          <a class="brand" routerLink="/products" [queryParams]="{ brand: b.name }">
+            @if (b.logo) {
+              <img [src]="assetUrl(b.logo)" [alt]="b.name" height="40" />
+            } @else {
+              {{ b.name }}
+            }
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<!-- New arrivals -->
+@if (newArrivals().length) {
+  <section class="container section">
+    <div class="section-head">
+      <div>
+        <h2>New arrivals</h2>
+        <p class="lead">Just in at the shop</p>
+      </div>
+      <a class="link-arrow" routerLink="/products" [queryParams]="{ sort: 'newest' }">See all</a>
+    </div>
+    <div class="grid">
+      @for (p of newArrivals(); track p.id) {
+        <app-product-card [product]="p" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Services -->
+@if (services().length) {
+  <section class="section bg-dark services-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Our services</h2>
+          <p class="lead">More than a shop: we help you get the job done</p>
+        </div>
+        <a class="link-arrow light" routerLink="/services">All services</a>
+      </div>
+      <ul class="services">
+        @for (s of services(); track s.title) {
+          <li>
+            <span class="s-icon"><app-icon [name]="s.icon" [size]="22" /></span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.description }}</p>
+            <app-whatsapp-button
+              [message]="messages.service(s.title.toLowerCase())"
+              label="Enquire"
+              variant="light"
+              [small]="true"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<!-- Why us -->
+<section class="container section">
+  <ul class="reasons">
+    @for (r of reasons; track r.title) {
+      <li>
+        <span class="r-icon"><app-icon [name]="r.icon" [size]="22" /></span>
+        <div>
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- Visit -->
+<section class="container section visit-wrap">
+  <div class="visit card">
+    <div class="visit-info">
+      <h2>Visit the shop</h2>
+      @if (fullAddress()) {
+        <p class="address">
+          <app-icon name="pin" [size]="18" />
+          {{ fullAddress() }}
+        </p>
+      }
+      @if (settings()?.phone; as phone) {
+        <p>
+          <app-icon name="phone" [size]="18" />
+          <a [href]="'tel:' + phone">{{ phone }}</a>
+        </p>
+      }
+      @for (h of settings()?.openingHours ?? []; track h.days) {
+        <p>
+          <app-icon name="clock" [size]="18" />
+          {{ h.days }}: {{ h.hours }}
+        </p>
+      }
+      <div class="cta">
+        <a class="btn btn-dark" [href]="directionsUrl()" target="_blank" rel="noopener">
+          Get directions
+        </a>
+        <app-whatsapp-button
+          [message]="messages.general(settings()?.shopName ?? 'SMP Electricals')"
+          label="WhatsApp us"
+        />
+      </div>
+    </div>
+    <div class="visit-map">
+      <iframe
+        [src]="mapUrl()"
+        title="Map to the shop"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>

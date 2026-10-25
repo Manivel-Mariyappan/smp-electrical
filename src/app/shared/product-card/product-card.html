@@ -1,0 +1,60 @@
+<a
+  class="media"
+  [routerLink]="['/products', product().slug]"
+  [attr.aria-label]="product().name + ', view details'"
+>
+  <img
+    [src]="image()"
+    [alt]="product().name"
+    loading="lazy"
+    decoding="async"
+    width="800"
+    height="800"
+  />
+  <span class="flags">
+    @if (discount(); as d) {
+      <span class="tag tag-amber">{{ d }}% off</span>
+    }
+    @if (product().isNew) {
+      <span class="tag tag-primary">New</span>
+    }
+  </span>
+  @if (product().stockStatus !== 'In stock') {
+    <span class="stock" [class.out]="outOfStock()">{{ product().stockStatus }}</span>
+  }
+</a>
+
+<div class="body">
+  <p class="brand">{{ product().brand }}</p>
+  <h3>
+    <a [routerLink]="['/products', product().slug]">{{ product().name }}</a>
+  </h3>
+  <p class="code">
+    {{ product().code }}
+    @if (product().demo) {
+      <span class="demo">Demo</span>
+    }
+  </p>
+
+  <div class="price-row">
+    @if (price(); as p) {
+      <span class="price">{{ p }}</span>
+      @if (mrp(); as m) {
+        <span class="mrp">MRP {{ m }}</span>
+      }
+      <span class="unit">{{ unit() }}</span>
+    } @else {
+      <span class="ask">Ask for price</span>
+    }
+  </div>
+
+  <div class="cta">
+    <app-whatsapp-button
+      [message]="message()"
+      [label]="outOfStock() ? 'Ask availability' : 'Order'"
+      [ariaLabel]="'Order ' + product().name + ' on WhatsApp'"
+      variant="outline"
+      [small]="true"
+    />
+  </div>
+</div>

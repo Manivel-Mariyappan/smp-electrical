@@ -1,0 +1,169 @@
+<div class="container page">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a routerLink="/">Home</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">{{ title() }}</span>
+  </nav>
+
+  <header class="head">
+    <div>
+      <h1>{{ title() }}</h1>
+      <p class="lead">
+        {{ current()?.blurb ?? 'Electrical, plumbing, tools and hardware with prices.' }}
+      </p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Filters">
+      <section>
+        <h2>Category</h2>
+        <div class="options">
+          <button type="button" [class.on]="!category()" (click)="setFilter({ category: null })">
+            All categories
+          </button>
+          @for (c of categories; track c.slug) {
+            <button
+              type="button"
+              [class.on]="category() === c.slug"
+              (click)="setFilter({ category: c.slug })"
+            >
+              {{ c.name }}
+            </button>
+          }
+        </div>
+      </section>
+
+      @if (brands().length) {
+        <section>
+          <h2>Brand</h2>
+          <div class="chips">
+            <button type="button" [class.on]="!brand()" (click)="setFilter({ brand: null })">
+              All
+            </button>
+            @for (b of brands(); track b.id) {
+              <button
+                type="button"
+                [class.on]="brand() === b.name"
+                (click)="setFilter({ brand: b.name })"
+              >
+                {{ b.name }}
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      <section>
+        <h2>Price</h2>
+        <div class="options">
+          <button type="button" [class.on]="!max()" (click)="setFilter({ max: null })">
+            Any price
+          </button>
+          @for (r of priceRanges; track r.max) {
+            <button
+              type="button"
+              [class.on]="max() === '' + r.max"
+              (click)="setFilter({ max: r.max })"
+            >
+              {{ r.label }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="toggles">
+        <label class="toggle">
+          <input
+            type="checkbox"
+            [checked]="!!stock()"
+            (change)="setFilter({ stock: stock() ? null : 1 })"
+          />
+          <span>In stock only</span>
+        </label>
+        <label class="toggle">
+          <input
+            type="checkbox"
+            [checked]="!!offers()"
+            (change)="setFilter({ offers: offers() ? null : 1 })"
+          />
+          <span>On offer only</span>
+        </label>
+      </section>
+    </aside>
+
+    <section class="results" aria-label="Results">
+      <div class="toolbar">
+        <label class="search">
+          <app-icon name="search" [size]="17" />
+          <span class="visually-hidden">Search products</span>
+          <input
+            #search
+            type="search"
+            [value]="q() ?? ''"
+            placeholder="Search by name, code or brand"
+            (input)="onSearch(search.value)"
+          />
+        </label>
+        <label class="select">
+          <span class="visually-hidden">Sort</span>
+          <select (change)="setFilter({ sort: $any($event.target).value })">
+            @for (s of sorts; track s.key) {
+              <option [value]="s.key" [selected]="(sort() ?? 'newest') === s.key">
+                {{ s.label }}
+              </option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <p class="count" aria-live="polite">
+        Showing
+        <strong>{{ results().length }}</strong>
+        {{ results().length === 1 ? 'product' : 'products' }}
+        @if (hasFilters()) {
+          <button type="button" class="clear" (click)="clearFilters()">Clear filters</button>
+        }
+      </p>
+
+      @switch (store.state()) {
+        @case ('loading') {
+          <div class="grid" aria-busy="true">
+            @for (i of [0, 1, 2, 3, 4, 5]; track i) {
+              <div class="skeleton placeholder"></div>
+            }
+          </div>
+        }
+        @case ('error') {
+          <div class="state-box">
+            <h3>We couldn't load the products</h3>
+            <p>Please check your connection and try again.</p>
+            <button type="button" class="btn btn-outline" (click)="store.load()">Try again</button>
+          </div>
+        }
+        @default {
+          @if (results().length) {
+            <div class="grid">
+              @for (p of results(); track p.id) {
+                <app-product-card [product]="p" />
+              }
+            </div>
+          } @else {
+            <div class="state-box">
+              <h3>No products match your search</h3>
+              <p>We stock more than we list online. Ask us and we will check for you.</p>
+              <div class="state-actions">
+                @if (hasFilters()) {
+                  <button type="button" class="btn btn-outline" (click)="clearFilters()">
+                    Clear filters
+                  </button>
+                }
+                <app-whatsapp-button [message]="enquiryMessage()" label="Ask on WhatsApp" />
+              </div>
+            </div>
+          }
+        }
+      }
+    </section>
+  </div>
+</div>

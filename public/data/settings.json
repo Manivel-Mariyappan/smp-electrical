@@ -1,0 +1,47 @@
+{
+  "shopName": "SMP Electricals & Hardware",
+  "tagline": "Everything electrical and hardware, under one roof.",
+  "addressLine1": "",
+  "addressLine2": "",
+  "city": "",
+  "state": "Tamil Nadu",
+  "postalCode": "",
+  "phone": "",
+  "whatsappNumber": "",
+  "email": "",
+  "gstin": "",
+  "openingHours": [
+    {
+      "days": "Monday to Saturday",
+      "hours": "9:00 AM to 9:00 PM"
+    },
+    {
+      "days": "Sunday",
+      "hours": "9:00 AM to 1:00 PM"
+    }
+  ],
+  "mapsQuery": "SMP Electricals and Hardware",
+  "directions": "",
+  "services": [
+    {
+      "title": "Electrician service",
+      "description": "Wiring, repairs and new fittings by experienced electricians.",
+      "icon": "bolt"
+    },
+    {
+      "title": "Plumbing service",
+      "description": "Leak repairs, tap and pipe fitting, and bathroom work.",
+      "icon": "drop"
+    },
+    {
+      "title": "Home delivery",
+      "description": "Order on WhatsApp and get items delivered to your home or site.",
+      "icon": "truck"
+    },
+    {
+      "title": "Bulk & contractor orders",
+      "description": "Special prices for contractors, builders and bulk quantities.",
+      "icon": "box"
+    }
+  ]
+}

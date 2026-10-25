@@ -1,0 +1,71 @@
+<div class="container grid">
+  <div class="brand-col">
+    <p class="brand">
+      <img class="mark" src="favicon.svg" alt="" width="32" height="32" />
+      {{ settings()?.shopName ?? 'SMP Electricals & Hardware' }}
+    </p>
+    <p class="about">{{ settings()?.tagline }}</p>
+    @if (settings()?.gstin; as gstin) {
+      <p class="about">GSTIN: {{ gstin }}</p>
+    }
+    @if (whatsappHref(); as href) {
+      <a class="btn btn-whatsapp btn-sm" [href]="href" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" [size]="16" />
+        Order on WhatsApp
+      </a>
+    }
+  </div>
+
+  <nav aria-label="Categories">
+    <h2>Categories</h2>
+    @for (c of categories; track c.slug) {
+      <a [routerLink]="['/products']" [queryParams]="{ category: c.slug }">{{ c.name }}</a>
+    }
+  </nav>
+
+  <nav aria-label="Explore">
+    <h2>Explore</h2>
+    <a routerLink="/products">All Products</a>
+    <a routerLink="/offers">Offers & Deals</a>
+    <a routerLink="/services">Services</a>
+    <a routerLink="/about">About Us</a>
+    <a routerLink="/contact">Contact & Directions</a>
+  </nav>
+
+  @if (settings(); as s) {
+    <address>
+      <h2>Visit the shop</h2>
+      @if (fullAddress()) {
+        <p>
+          <app-icon name="pin" [size]="16" />
+          {{ fullAddress() }}
+        </p>
+      }
+      @if (s.phone) {
+        <p>
+          <app-icon name="phone" [size]="16" />
+          <a [href]="'tel:' + s.phone">{{ s.phone }}</a>
+        </p>
+      }
+      @if (s.email) {
+        <p>
+          <app-icon name="mail" [size]="16" />
+          <a [href]="'mailto:' + s.email">{{ s.email }}</a>
+        </p>
+      }
+      @for (h of s.openingHours; track h.days) {
+        <p>
+          <app-icon name="clock" [size]="16" />
+          {{ h.days }}: {{ h.hours }}
+        </p>
+      }
+    </address>
+  }
+</div>
+
+<div class="container legal">
+  <p>
+    © {{ year }} {{ settings()?.shopName ?? 'SMP Electricals & Hardware' }}. All rights reserved.
+  </p>
+  <p>Prices include GST unless stated otherwise. Please confirm the final price when ordering.</p>
+</div>

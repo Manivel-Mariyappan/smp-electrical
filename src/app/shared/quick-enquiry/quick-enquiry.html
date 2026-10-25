@@ -1,0 +1,42 @@
+<form class="box" (ngSubmit)="send()" novalidate>
+  <div class="head">
+    <span class="icon"><app-icon name="list" [size]="20" /></span>
+    <div>
+      <h2>{{ heading() }}</h2>
+      <p>Type what you need, one item per line. We will reply with prices and availability.</p>
+    </div>
+  </div>
+
+  <label class="visually-hidden" for="qe-items">Items you need</label>
+  <textarea
+    id="qe-items"
+    name="items"
+    rows="5"
+    [class.invalid]="submitted() && isEmpty()"
+    placeholder="e.g. 2.5 sq mm wire, 2 coils&#10;6A switch, 10 pieces&#10;LED bulb 9W, 5 pieces"
+    [ngModel]="items()"
+    (ngModelChange)="items.set($event)"
+  ></textarea>
+  @if (submitted() && isEmpty()) {
+    <p class="error">Please type at least one item.</p>
+  }
+
+  <label class="visually-hidden" for="qe-name">Your name</label>
+  <input
+    id="qe-name"
+    name="name"
+    type="text"
+    placeholder="Enter your name (optional)"
+    [ngModel]="name()"
+    (ngModelChange)="name.set($event)"
+  />
+
+  @if (configured()) {
+    <button type="submit" class="btn btn-whatsapp">
+      <app-icon name="whatsapp" [size]="18" />
+      Send list on WhatsApp
+    </button>
+  } @else {
+    <a class="btn btn-outline" routerLink="/contact">Contact the shop</a>
+  }
+</form>

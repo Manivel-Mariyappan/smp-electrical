@@ -1,0 +1,24 @@
+@if (!isAdmin()) {
+  <a class="skip-link" href="#main">Skip to content</a>
+}
+
+@if (store.hasDrafts() && !isAdmin()) {
+  <div class="draft-bar" role="status">
+    Previewing unpublished admin changes in this browser.
+    <a routerLink="/admin/publish">Publish or discard</a>
+  </div>
+}
+
+@if (!isAdmin()) {
+  <app-top-bar />
+  <app-site-header />
+}
+
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+
+@if (!isAdmin()) {
+  <app-site-footer />
+  <app-whatsapp-fab />
+}

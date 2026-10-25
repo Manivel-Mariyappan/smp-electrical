@@ -1,0 +1,47 @@
+[
+  {
+    "id": "offer-lighting",
+    "title": "LED Lighting Week",
+    "description": "Save on LED bulbs and battens. Light up your home for less.",
+    "badge": "Up to 30% off",
+    "productCodes": [
+      "SMP-LT-101",
+      "SMP-LT-102"
+    ],
+    "color": "amber",
+    "startDate": null,
+    "endDate": null,
+    "active": true
+  },
+  {
+    "id": "offer-safety",
+    "title": "Home Safety Combo",
+    "description": "MCBs, switches and sockets for a safe home at special prices.",
+    "badge": "Save up to 25%",
+    "productCodes": [
+      "SMP-MC-101",
+      "SMP-SW-101",
+      "SMP-SW-102",
+      "SMP-EX-101"
+    ],
+    "color": "blue",
+    "startDate": null,
+    "endDate": null,
+    "active": true
+  },
+  {
+    "id": "offer-tools",
+    "title": "Tools for the Job",
+    "description": "Impact drills and plumbing fittings for contractors and DIY.",
+    "badge": "Bulk prices",
+    "productCodes": [
+      "SMP-PT-101",
+      "SMP-TP-101",
+      "SMP-WR-101"
+    ],
+    "color": "dark",
+    "startDate": null,
+    "endDate": null,
+    "active": true
+  }
+]

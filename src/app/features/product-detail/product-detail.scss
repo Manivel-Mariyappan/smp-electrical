@@ -1,0 +1,284 @@
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-block: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent-ink);
+    }
+  }
+
+  [aria-current] {
+    color: var(--text);
+    font-weight: 500;
+  }
+}
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.media {
+  position: sticky;
+  top: calc(var(--header-h) + 60px);
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .off {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    font-size: 0.85rem;
+  }
+}
+
+.thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.thumb {
+  width: 72px;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &.active,
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.demo-note {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.brand {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+h1 {
+  margin: 0.3rem 0 0.35rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.code {
+  font-size: 0.88rem;
+  color: var(--muted);
+
+  strong {
+    color: var(--text);
+  }
+}
+
+.price-box {
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.price {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+
+  &.ask {
+    font-size: 1.4rem;
+    color: var(--accent-ink);
+  }
+}
+
+.mrp {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.save {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--success);
+  background: #dcfce7;
+  border-radius: 999px;
+}
+
+.unit {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--success);
+
+  &.low {
+    color: var(--amber-ink);
+  }
+}
+
+.order {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.qty {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+
+  button {
+    width: 2.75rem;
+    border: 0;
+    background: var(--surface);
+    font-size: 1.2rem;
+    color: var(--text);
+
+    &:hover {
+      background: var(--surface-2);
+    }
+  }
+
+  input {
+    width: 3.5rem;
+    border: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+.order-btn {
+  flex: 1;
+  min-height: 3.1rem;
+}
+
+.total {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.call {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.desc,
+.specs {
+  margin-top: 1.75rem;
+
+  h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--text-2);
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  th {
+    width: 40%;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface);
+  }
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.missing {
+  padding-block: 2rem 4rem;
+}
+
+@media (max-width: 960px) {
+  .product {
+    grid-template-columns: 1fr;
+  }
+
+  .media {
+    position: static;
+  }
+
+  .related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}

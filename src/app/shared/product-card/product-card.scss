@@ -1,0 +1,154 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+:host:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background: var(--surface);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.flags {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.stock {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--amber-ink);
+  background: var(--amber-soft);
+  border-radius: 999px;
+
+  &.out {
+    color: #fff;
+    background: var(--muted);
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+  flex: 1;
+}
+
+.brand {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent-ink);
+    }
+  }
+}
+
+.code {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.demo {
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  font-size: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  margin: 0.45rem 0 0.7rem;
+}
+
+.price {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.mrp {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.unit {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.ask {
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.cta {
+  margin-top: auto;
+}
+
+.cta ::ng-deep .btn {
+  width: 100%;
+  color: var(--whatsapp);
+}
+
+.cta ::ng-deep .btn:hover {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #fff;
+}

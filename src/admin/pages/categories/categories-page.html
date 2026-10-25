@@ -1,0 +1,32 @@
+<admin-ui-only-note api="/api/categories" />
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white d-flex flex-wrap align-items-center gap-2 py-3">
+    <input
+      type="search"
+      class="form-control form-control-sm"
+      style="max-width: 320px"
+      placeholder="Search by category name"
+      (input)="search.set($any($event.target).value)"
+    />
+    <button type="button" class="btn btn-sm btn-primary ms-auto" (click)="open(null)">
+      + Add category
+    </button>
+  </div>
+  <ag-grid-angular
+    style="display: block; height: calc(100vh - 260px); min-height: 400px"
+    [theme]="theme"
+    [rowData]="data.categories.all()"
+    [columnDefs]="columns"
+    [defaultColDef]="{
+      sortable: true,
+      filter: true,
+      resizable: true,
+      suppressHeaderMenuButton: true,
+    }"
+    [getRowId]="getRowId"
+    [quickFilterText]="search()"
+    [rowHeight]="60"
+    [pagination]="true"
+    [paginationPageSize]="20"
+  />
+</div>

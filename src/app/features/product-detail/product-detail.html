@@ -1,0 +1,179 @@
+@if (product(); as p) {
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true">›</span>
+      <a routerLink="/products">Products</a>
+      <span aria-hidden="true">›</span>
+      @if (categoryLinks()[0]; as c) {
+        <a routerLink="/products" [queryParams]="{ category: c.slug }">{{ c.name }}</a>
+        <span aria-hidden="true">›</span>
+      }
+      <span aria-current="page">{{ p.name }}</span>
+    </nav>
+
+    <article class="product">
+      <div class="media">
+        <div class="stage">
+          <img
+            [src]="images()[photo()]"
+            [alt]="p.name"
+            width="800"
+            height="800"
+            fetchpriority="high"
+          />
+          @if (discount(); as d) {
+            <span class="tag tag-amber off">{{ d }}% off</span>
+          }
+        </div>
+        @if (images().length > 1) {
+          <div class="thumbs" role="tablist" aria-label="Photos">
+            @for (src of images(); track src; let i = $index) {
+              <button
+                type="button"
+                role="tab"
+                class="thumb"
+                [class.active]="photo() === i"
+                [attr.aria-selected]="photo() === i"
+                [attr.aria-label]="'Photo ' + (i + 1)"
+                (click)="photo.set(i)"
+              >
+                <img [src]="src" alt="" width="80" height="80" />
+              </button>
+            }
+          </div>
+        }
+        @if (p.demo) {
+          <p class="demo-note">Demo listing: the image is an illustration.</p>
+        }
+      </div>
+
+      <div class="info">
+        <a class="brand" routerLink="/products" [queryParams]="{ brand: p.brand }">{{ p.brand }}</a>
+        <h1>{{ p.name }}</h1>
+        <p class="code">
+          Code:
+          <strong>{{ p.code }}</strong>
+        </p>
+
+        <div class="price-box">
+          @if (p.price) {
+            <div class="price-line">
+              <span class="price">{{ formatInr(p.price) }}</span>
+              @if (discount() && p.mrp) {
+                <span class="mrp">MRP {{ formatInr(p.mrp) }}</span>
+                <span class="save">You save {{ formatInr(p.mrp - p.price) }}</span>
+              }
+            </div>
+            <p class="unit">{{ unit() }}, inclusive of GST</p>
+          } @else {
+            <p class="price ask">Ask for price</p>
+          }
+          <p class="stock" [class.low]="p.stockStatus !== 'In stock'">
+            <app-icon name="check" [size]="16" />
+            {{ p.stockStatus }}
+          </p>
+        </div>
+
+        <div class="order">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" (click)="changeQuantity(-1)" aria-label="Decrease quantity">
+              −
+            </button>
+            <input
+              type="text"
+              inputmode="numeric"
+              [value]="quantity()"
+              (change)="setQuantity($any($event.target).value)"
+              aria-label="Quantity"
+            />
+            <button type="button" (click)="changeQuantity(1)" aria-label="Increase quantity">
+              +
+            </button>
+          </div>
+          @if (orderHref(); as href) {
+            <a class="btn btn-whatsapp order-btn" [href]="href" target="_blank" rel="noopener">
+              <app-icon name="whatsapp" [size]="18" />
+              Order on WhatsApp
+            </a>
+          } @else {
+            <a class="btn btn-primary order-btn" routerLink="/contact">Contact the shop</a>
+          }
+        </div>
+        @if (total(); as t) {
+          <p class="total">
+            Approx. total for {{ quantity() }}:
+            <strong>{{ t }}</strong>
+          </p>
+        }
+        @if (phone()) {
+          <a class="btn btn-outline call" [href]="'tel:' + phone()">
+            <app-icon name="phone" [size]="18" />
+            Call the shop
+          </a>
+        }
+
+        <section class="desc">
+          <h2>About this product</h2>
+          <p>{{ p.description }}</p>
+        </section>
+
+        @if (p.specs.length) {
+          <section class="specs">
+            <h2>Specifications</h2>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Brand</th>
+                  <td>{{ p.brand }}</td>
+                </tr>
+                @for (s of p.specs; track s.label) {
+                  <tr>
+                    <th>{{ s.label }}</th>
+                    <td>{{ s.value }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+      </div>
+    </article>
+  </div>
+
+  @if (related().length) {
+    <section class="container section">
+      <div class="section-head">
+        <h2>Related products</h2>
+        @if (categoryLinks()[0]; as c) {
+          <a class="link-arrow" routerLink="/products" [queryParams]="{ category: c.slug }">
+            More {{ c.name }}
+          </a>
+        }
+      </div>
+      <div class="related">
+        @for (r of related(); track r.id) {
+          <app-product-card [product]="r" />
+        }
+      </div>
+    </section>
+  }
+} @else {
+  <div class="container missing">
+    @if (store.state() === 'loading') {
+      <div class="product">
+        <div class="skeleton" style="aspect-ratio: 1"></div>
+        <div>
+          <div class="skeleton" style="height: 2.5rem; width: 70%; margin-bottom: 1rem"></div>
+          <div class="skeleton" style="height: 1rem; width: 40%"></div>
+        </div>
+      </div>
+    } @else {
+      <div class="state-box">
+        <h3>This product is no longer listed</h3>
+        <p>It may be out of range now. Browse similar products or ask us on WhatsApp.</p>
+        <a class="btn btn-primary" routerLink="/products">Browse products</a>
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "brand-voltpro",
+    "name": "VoltPro",
+    "slug": "voltpro",
+    "logo": "",
+    "active": true,
+    "displayOrder": 1
+  },
+  {
+    "id": "brand-brightlite",
+    "name": "BrightLite",
+    "slug": "brightlite",
+    "logo": "",
+    "active": true,
+    "displayOrder": 2
+  },
+  {
+    "id": "brand-airmax",
+    "name": "AirMax",
+    "slug": "airmax",
+    "logo": "",
+    "active": true,
+    "displayOrder": 3
+  },
+  {
+    "id": "brand-safetrip",
+    "name": "SafeTrip",
+    "slug": "safetrip",
+    "logo": "",
+    "active": true,
+    "displayOrder": 4
+  },
+  {
+    "id": "brand-powerpro",
+    "name": "PowerPro",
+    "slug": "powerpro",
+    "logo": "",
+    "active": true,
+    "displayOrder": 5
+  },
+  {
+    "id": "brand-flowline",
+    "name": "FlowLine",
+    "slug": "flowline",
+    "logo": "",
+    "active": true,
+    "displayOrder": 6
+  },
+  {
+    "id": "brand-aquapure",
+    "name": "AquaPure",
+    "slug": "aquapure",
+    "logo": "",
+    "active": true,
+    "displayOrder": 7
+  },
+  {
+    "id": "brand-toughgrip",
+    "name": "ToughGrip",
+    "slug": "toughgrip",
+    "logo": "",
+    "active": true,
+    "displayOrder": 8
+  },
+  {
+    "id": "brand-fixit",
+    "name": "FixIt",
+    "slug": "fixit",
+    "logo": "",
+    "active": true,
+    "displayOrder": 9
+  },
+  {
+    "id": "brand-colorcoat",
+    "name": "ColorCoat",
+    "slug": "colorcoat",
+    "logo": "",
+    "active": true,
+    "displayOrder": 10
+  }
+]
