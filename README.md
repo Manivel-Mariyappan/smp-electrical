@@ -45,7 +45,12 @@ browser, so you can see them on the website straight away. To make them live for
 2. Replace the files in `public/data/` with them.
 3. Build and deploy again.
 
-Enquiries and admin users are UI-only screens for now. They are ready for a backend
+**Orders**: when a customer sends an order list on WhatsApp, open Orders, click Add order and paste
+the message. Items, quantities, prices, the customer name and the order ref (e.g. SMP-261025-4821)
+are filled in, and pasting the same order twice is caught. The **Dashboard** counts single-product
+orders, bulk orders and enquiries for a period; click a card to see which products were asked for.
+
+Orders, enquiries and admin users are saved in the admin's browser only, ready for a backend
 later.
 
 ## Before going live

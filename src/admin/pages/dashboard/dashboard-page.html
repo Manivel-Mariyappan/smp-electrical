@@ -1,0 +1,68 @@
+<admin-ui-only-note api="/api/dashboard" />
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3" role="group" aria-label="Period">
+  @for (p of periods; track p.key) {
+    <button
+      type="button"
+      class="btn btn-sm"
+      [class]="period() === p.key ? 'btn-dark' : 'btn-outline-secondary'"
+      (click)="period.set(p.key)"
+    >
+      {{ p.label }}
+    </button>
+  }
+</div>
+
+<div class="row g-3 mb-4">
+  @for (c of cards(); track c.view) {
+    <div class="col-sm-6 col-xl-3">
+      <button
+        type="button"
+        class="card shadow-sm p-3 stat"
+        [class.active]="view() === c.view"
+        [attr.aria-pressed]="view() === c.view"
+        (click)="show(c.view)"
+      >
+        <span class="small text-body-secondary">{{ c.label }}</span>
+        <span class="fs-2 fw-semibold lh-sm">{{ c.count }}</span>
+        <span class="small text-body-secondary">{{ c.note }}</span>
+        <span class="small text-primary mt-2">See products →</span>
+      </button>
+    </div>
+  }
+</div>
+
+<div #table class="card border-0 shadow-sm" style="scroll-margin-top: 80px">
+  <div class="card-header bg-white d-flex flex-wrap align-items-center gap-2 py-3">
+    <div>
+      <h2 class="h6 mb-0">Products in {{ viewLabel() | lowercase }}</h2>
+      <div class="small text-body-secondary">
+        {{ rows().length }} products · most requested first
+      </div>
+    </div>
+    <a
+      class="btn btn-sm btn-outline-secondary ms-auto"
+      [routerLink]="view() === 'enquiry' ? '/admin/enquiries' : '/admin/orders'"
+    >
+      Open {{ view() === 'enquiry' ? 'enquiries' : 'orders' }}
+    </a>
+  </div>
+  <ag-grid-angular
+    style="display: block; height: 480px"
+    [theme]="theme"
+    [rowData]="rows()"
+    [columnDefs]="columns"
+    [defaultColDef]="{
+      sortable: true,
+      filter: true,
+      resizable: true,
+      suppressHeaderMenuButton: true,
+    }"
+    [rowHeight]="48"
+    overlayNoRowsTemplate="No requests in this period yet."
+  />
+</div>
+<p class="small text-body-secondary mt-2">
+  A single-product order has one item and a bulk order has two or more. Cancelled orders are not
+  counted. The numbers come from the Orders and Enquiries screens.
+</p>

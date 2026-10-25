@@ -32,6 +32,7 @@ export class AdminShell {
   readonly store = inject(ContentStore);
 
   readonly nav = [
+    { group: 'Overview', items: [{ path: 'dashboard', label: 'Dashboard', icon: '◔' }] },
     {
       group: 'Catalogue',
       items: [

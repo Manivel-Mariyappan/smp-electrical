@@ -29,7 +29,14 @@ export const ADMIN_ROUTES: Routes = [
         canActivate: [adminGuard],
         loadComponent: () => import('./layout/admin-shell').then((m) => m.AdminShell),
         children: [
-          { path: '', pathMatch: 'full', redirectTo: 'products' },
+          { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+          {
+            path: 'dashboard',
+            loadComponent: () =>
+              import('./pages/dashboard/dashboard-page').then((m) => m.DashboardPage),
+            title: 'Dashboard | Admin',
+            data: { heading: 'Dashboard' },
+          },
           {
             path: 'products',
             loadComponent: () =>
