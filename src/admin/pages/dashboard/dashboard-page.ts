@@ -20,14 +20,12 @@ import { UiOnlyNote } from '../../shared/ui-only-note';
 type View = 'all' | 'single' | 'bulk' | 'enquiry';
 type Period = 'month' | '30days' | 'year' | 'all';
 
-// One customer request: an order (single or bulk) or a product enquiry.
 interface Request {
   kind: Exclude<View, 'all'>;
   date: string;
   items: { code: string; name: string; quantity: number | null; value: number | null }[];
 }
 
-// One row of the product table: how often a product was asked for.
 interface ProductRow {
   code: string;
   name: string;

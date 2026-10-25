@@ -20,7 +20,7 @@ export class Contact {
 
   readonly settings = this.store.settings;
   readonly whatsappConfigured = this.whatsapp.configured;
-  // 918098413773 -> +91 80984 13773
+  // 919786995053 -> +91 97869 95053
   readonly whatsappDisplay = computed(() => {
     const n = this.whatsapp.number();
     return n.length === 12 && n.startsWith('91') ? `+91 ${n.slice(2, 7)} ${n.slice(7)}` : `+${n}`;

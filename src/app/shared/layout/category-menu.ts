@@ -12,8 +12,6 @@ import { Router, RouterLink } from '@angular/router';
 import { CategoryService } from '../../core/services/category.service';
 import { Icon } from '../icons';
 
-// The "All categories" drop-down under the header: every group with its categories, plus a
-// search box so a long list stays quick to use.
 @Component({
   selector: 'app-category-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,

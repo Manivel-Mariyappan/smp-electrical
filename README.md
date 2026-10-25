@@ -37,9 +37,11 @@ the SHA-256 hash of the new passcode in `adminPasscodeSha256` in
 
 The admin manages products, categories, brands, offers and shop settings. Categories are grouped
 into departments (for example Electrical with Wires & Cables inside it), and the ones marked
-**Featured** show in the header, on the home page and in the footer. The site is built for 40 to 50+
-categories: the rest are reached through the "All categories" menu, which has search. Changes are saved as drafts in the
-browser, so you can see them on the website straight away. To make them live for everyone:
+**Featured** show in the header, on the home page and in the footer. All the others are in the
+"All categories" menu, which has a search box, so 50 or more categories are fine.
+
+Changes are saved as drafts in the browser, so you can see them on the website straight away. To
+make them live for everyone:
 
 1. Open **Publish** and download the JSON files.
 2. Replace the files in `public/data/` with them.

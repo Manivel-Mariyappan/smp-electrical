@@ -20,8 +20,7 @@ export const enquiryMessages = {
     const price = p.price ? ` (${formatInr(p.price)} each)` : '';
     return `Hello, I would like to order ${quantity} x ${p.name}, Code: ${p.code}${price}. Please confirm availability and the total price.`;
   },
-  // The admin reads this message back in (Orders > Paste WhatsApp order), so keep the
-  // "1. Name (CODE) x 2" lines, "Name:" and "Order ref:" in this shape.
+  // admin/core/order-message.ts parses this text, so change both together
   order: (ref: string, lines: string[], total: number | null, name: string) => {
     const totalLine = total ? `\nApprox. total: ${formatInr(total)}` : '';
     const from = name ? `\nName: ${name}` : '';

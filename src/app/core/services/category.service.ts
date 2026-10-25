@@ -15,7 +15,7 @@ const byOrder = (a: Category, b: Category) =>
 export class CategoryService {
   private readonly store = inject(ContentStore);
 
-  // Active categories only. A category inside a hidden group is hidden too.
+  // a category inside a hidden department is hidden too
   readonly all = computed(() => {
     const items = this.store.categories();
     const hidden = new Set(items.filter((c) => !c.active).map((c) => c.id));
@@ -25,7 +25,6 @@ export class CategoryService {
   private readonly bySlugMap = computed(() => new Map(this.all().map((c) => [c.slug, c])));
   private readonly byIdMap = computed(() => new Map(this.all().map((c) => [c.id, c])));
 
-  // Groups with their categories. A top-level category without children is shown on its own.
   readonly groups = computed<CategoryGroup[]>(() => {
     const ids = this.byIdMap();
     const top = this.all().filter((c) => !c.parentId || !ids.has(c.parentId));
@@ -35,20 +34,14 @@ export class CategoryService {
     }));
   });
 
-  // Display order is per department, so walk the departments in order.
+  // displayOrder restarts in each department, so go department by department
   readonly featured = computed(() =>
     this.groups()
       .flatMap((g) => [g.group, ...g.children])
       .filter((c) => c.showInMenu),
   );
 
-  // Categories a product can be tagged with (everything except groups that have children).
-  readonly leaves = computed(() => {
-    const parents = new Set(this.all().map((c) => c.parentId));
-    return this.all().filter((c) => !parents.has(c.id));
-  });
-
-  // Number of published products per category slug, including a group's categories.
+  // a department also counts the products of its categories
   readonly productCounts = computed(() => {
     const counts = new Map<string, number>();
     for (const p of this.store.products()) {
@@ -64,7 +57,6 @@ export class CategoryService {
     return counts;
   });
 
-  // Groups narrowed to the categories matching the search. A matching group keeps all of its own.
   search(term: string): CategoryGroup[] {
     const t = term.trim().toLowerCase();
     if (!t) return this.groups();
@@ -91,7 +83,6 @@ export class CategoryService {
     return parentId ? this.byIdMap().get(parentId) : undefined;
   }
 
-  // The slug itself plus, for a group, the slugs of its categories.
   slugsFor(slug: string): string[] {
     const category = this.bySlug(slug);
     if (!category) return [slug];

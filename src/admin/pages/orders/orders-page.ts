@@ -52,7 +52,6 @@ export class OrdersPage {
     return c;
   });
 
-  // Orders still to finish, and this month's sales (cancelled orders don't count).
   readonly summary = computed(() => {
     const month = new Date().toISOString().slice(0, 7);
     const orders = this.data.orders.all();
@@ -125,7 +124,6 @@ export class OrdersPage {
     (ref.componentInstance as OrderForm).order = order;
   }
 
-  // Double-click the status in the table to change it without opening the order.
   onStatusChanged(event: CellValueChangedEvent<Order>): void {
     this.data.orders.upsert({ ...event.data, updatedAt: new Date().toISOString() });
     void this.alerts.toast(`${event.data.ref} marked ${event.data.status}`);

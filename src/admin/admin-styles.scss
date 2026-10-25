@@ -11,7 +11,7 @@ html.smp-admin {
   --bs-link-hover-color: #1e3a8a;
   --bs-link-hover-color-rgb: 30, 58, 138;
   --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* White surfaces (cards, inputs, dropdowns); the page itself is light grey. */
+  // white cards, inputs and dropdowns on a light grey page
   --bs-body-bg: #ffffff;
   --bs-card-bg: #ffffff;
   --bs-card-cap-bg: #ffffff;
@@ -55,7 +55,7 @@ html.smp-admin {
     box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.2);
   }
 
-  // Our own checkbox, radio and toggle switch (replacing Bootstrap's look).
+  // custom checkbox, radio and switch
   .form-check {
     display: flex;
     align-items: center;
@@ -141,7 +141,7 @@ html.smp-admin {
     }
   }
 
-  // Toggle switch: pill track with a sliding white knob.
+  // switch
   .form-switch {
     padding-left: 0;
 
@@ -180,7 +180,7 @@ html.smp-admin {
     border-style: dashed !important;
   }
 
-  /* ng-select (Chosen-style searchable selects) */
+  // ng-select
   .ng-select .ng-select-container {
     min-height: 38px;
     border-color: var(--bs-border-color);
@@ -224,12 +224,12 @@ html.smp-admin {
     color: #1c1917;
   }
 
-  // Deleted products: faded, but the action buttons stay clear.
+  // deleted products are faded, except the buttons
   .ag-row.row-deleted .ag-cell:not([col-id='actions']) {
     opacity: 0.5;
   }
 
-  /* Picture column in the AG Grid tables (see shared/grid.ts) */
+  // picture column in the grids (shared/grid.ts)
   .grid-thumb {
     width: 44px;
     height: 44px;
@@ -239,7 +239,7 @@ html.smp-admin {
     background: #f7f5f1;
   }
 
-  /* ng-bootstrap datepicker / timepicker */
+  // ng-bootstrap datepicker
   .ngb-dp-weekday {
     color: #78716c !important;
     font-style: normal !important;
@@ -251,11 +251,17 @@ html.smp-admin {
     color: #1e40af;
   }
 
-  ngb-timepicker .ngb-tp-input {
-    width: 3.5rem;
+  .btn-calendar {
+    width: 2.75rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")
+      no-repeat center / 18px;
+
+    &:hover {
+      background-color: #f1f5f9;
+    }
   }
 
-  /* Wide offcanvas for the add / edit product form */
+  // wide offcanvas for the forms
   .smp-offcanvas-xl {
     --bs-offcanvas-width: min(1040px, 100vw);
     display: flex;
@@ -273,7 +279,7 @@ html.smp-admin {
     --bs-offcanvas-bg: #1c1917;
   }
 
-  /* SweetAlert2 */
+  // SweetAlert2
   .swal2-popup {
     font-family: var(--bs-body-font-family);
     border-radius: 0.9rem;

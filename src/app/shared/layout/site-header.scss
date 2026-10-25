@@ -176,7 +176,7 @@
   border-top: 1px solid var(--line);
 }
 
-// Stays in place while the featured categories scroll sideways on small screens.
+// sticky so it stays visible while the row scrolls on phones
 .all-cats {
   position: sticky;
   left: 0;

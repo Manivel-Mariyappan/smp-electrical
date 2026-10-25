@@ -71,7 +71,6 @@ export class SiteHeader {
     this.catsOpen.set(false);
   }
 
-  // Clicking anywhere outside the header closes the categories drop-down.
   onDocumentClick(event: MouseEvent): void {
     if (this.catsOpen() && !this.host.nativeElement.contains(event.target as Node)) {
       this.catsOpen.set(false);

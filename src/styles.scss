@@ -80,15 +80,13 @@ button {
   outline-offset: 2px;
 }
 
-/* Keep anchored sections clear of the sticky header. */
+// keep #anchors clear of the sticky header
 [id] {
   scroll-margin-top: calc(var(--header-h) + 56px);
 }
 
-/*
- * Website styles. Turned off inside the admin (html.smp-admin), which uses Bootstrap and has
- * classes with the same names (.btn, .card, .container...).
- */
+// Website styles. Not applied inside the admin (html.smp-admin): Bootstrap uses the same
+// class names (.btn, .card, .container).
 :where(html:not(.smp-admin)) {
   // Typography
 
@@ -480,7 +478,7 @@ button {
   }
 }
 
-// Page transitions & motion
+// Motion
 
 @view-transition {
   navigation: auto;

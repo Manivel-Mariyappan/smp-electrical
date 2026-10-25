@@ -8,7 +8,7 @@ const STORAGE_KEY = 'smp.order-list';
 const REF_KEY = 'smp.order-ref';
 const MAX_QUANTITY = 9999;
 
-// e.g. SMP-261025-4821: the date plus four random digits, enough for a local shop.
+// SMP-261025-4821 (yymmdd + 4 random digits)
 export function newOrderRef(date = new Date()): string {
   const yymmdd = [date.getFullYear() % 100, date.getMonth() + 1, date.getDate()]
     .map((n) => String(n).padStart(2, '0'))
@@ -45,15 +45,13 @@ function readSaved(): SavedItem[] {
   }
 }
 
-// Products the customer has picked, sent to the shop together in one WhatsApp message.
-// Kept in localStorage so the list survives a page refresh.
+// The customer's order list. Saved in localStorage so it survives a refresh.
 @Injectable({ providedIn: 'root' })
 export class OrderList {
   private readonly store = inject(ContentStore);
   private readonly whatsapp = inject(WhatsappService);
 
   private readonly items = signal<SavedItem[]>(readSaved());
-  // One reference per list, so the shop can match the WhatsApp message to the order it logs.
   readonly ref = signal(readRef() || newOrderRef());
   readonly panelOpen = signal(false);
   readonly customerName = signal('');
@@ -71,7 +69,7 @@ export class OrderList {
 
   readonly count = computed(() => this.lines().length);
   readonly total = computed(() => this.lines().reduce((sum, l) => sum + (l.amount ?? 0), 0));
-  // Some products are "ask for price", so the total is only part of the bill.
+  // "ask for price" items are left out of the total
   readonly hasUnpricedItems = computed(() => this.lines().some((l) => l.amount === null));
 
   readonly whatsappHref = computed(() => {
@@ -91,7 +89,7 @@ export class OrderList {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items()));
         localStorage.setItem(REF_KEY, this.ref());
       } catch {
-        // Private browsing can block storage; the list still works for this visit.
+        // private browsing: keep the list in memory only
       }
     });
   }
@@ -118,7 +116,6 @@ export class OrderList {
     this.setQuantity(code, 0);
   }
 
-  // A cleared list starts a new order with a new reference.
   clear(): void {
     this.items.set([]);
     this.ref.set(newOrderRef());

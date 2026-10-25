@@ -1,4 +1,4 @@
-// "Ruby Kada 22K" becomes "ruby-kada-22k"
+// "LED Bulb 9W" becomes "led-bulb-9w"
 export function slugify(value: string): string {
   return value
     .toLowerCase()
@@ -8,7 +8,7 @@ export function slugify(value: string): string {
     .replace(/[\s_-]+/g, '-');
 }
 
-// Paths in the JSON files are relative ("demo/shots/ring-1.webp"); make them root-relative.
+// Paths in the JSON files are relative ("demo/products/bulb.svg"); make them root-relative.
 export function assetUrl(path: string): string {
   const isAlreadyUsable = /^(https?:|data:|blob:|\/)/.test(path);
   return isAlreadyUsable ? path : `/${path}`;

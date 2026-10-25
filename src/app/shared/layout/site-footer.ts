@@ -17,7 +17,6 @@ export class SiteFooter {
   private readonly whatsapp = inject(WhatsappService);
   private readonly categoryService = inject(CategoryService);
 
-  // The footer lists only the first few featured categories; the rest are one click away.
   readonly categories = computed(() => this.categoryService.featured().slice(0, 8));
   readonly year = new Date().getFullYear();
   readonly settings = this.store.settings;

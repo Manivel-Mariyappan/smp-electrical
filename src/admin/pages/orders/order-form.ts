@@ -122,7 +122,6 @@ export class OrderForm implements OnInit {
     if (!this.form.controls.items.length) this.addItem();
   }
 
-  // Picking a product fills in its name and today's price; both can still be changed.
   onProduct(index: number, product: { name: string; price: number | null } | undefined): void {
     if (!product) return;
     this.form.controls.items.at(index).patchValue({ name: product.name, price: product.price });

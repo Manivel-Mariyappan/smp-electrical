@@ -27,7 +27,6 @@
       <section class="cat-filter">
         <h2>Category</h2>
 
-        <!-- Phones and tablets: one drop-down instead of a long list. -->
         <label class="cat-select select">
           <span class="visually-hidden">Category</span>
           <select (change)="setFilter({ category: $any($event.target).value || null })">

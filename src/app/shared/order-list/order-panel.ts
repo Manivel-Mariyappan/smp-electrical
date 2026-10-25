@@ -27,7 +27,7 @@ export class OrderPanel {
     this.list.panelOpen.set(false);
   }
 
-  // The minus button stops at 1. Removing an item is a separate, deliberate click.
+  // minus stops at 1, use Remove to take an item out
   changeQuantity(code: string, current: number, step: number): void {
     this.list.setQuantity(code, Math.max(1, current + step));
   }

@@ -35,7 +35,6 @@ export class CategoriesPage {
     () => new Map(this.store.categories().map((c) => [c.id, c.name])),
   );
 
-  // Products per category slug (deleted products don't count).
   private readonly productCounts = computed(() => {
     const counts = new Map<string, number>();
     for (const p of this.store.products()) {
@@ -78,7 +77,7 @@ export class CategoriesPage {
       width: 190,
       sort: 'asc',
       sortIndex: 0,
-      // A department sorts by its own name, so its categories line up right after it.
+      // departments sort by their own name so their categories follow them
       valueGetter: (p) =>
         p.data?.parentId ? (this.names().get(p.data.parentId) ?? '') : (p.data?.name ?? ''),
       cellRenderer: (p: { data?: Category; value: string }) =>
@@ -137,7 +136,6 @@ export class CategoriesPage {
     (ref.componentInstance as CategoryForm).category = category;
   }
 
-  // Ticking Active or Featured in the grid saves straight away.
   onCellChanged(event: CellValueChangedEvent<Category>): void {
     const field = event.colDef.field as 'active' | 'showInMenu';
     const value = !!event.newValue;

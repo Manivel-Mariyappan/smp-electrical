@@ -46,7 +46,7 @@ export class UserForm implements OnInit {
 
   readonly roles: { value: AdminRole; label: string }[] = [
     { value: 'Admin', label: 'Admin: full access' },
-    { value: 'Staff', label: 'Staff: products, gold rate and enquiries' },
+    { value: 'Staff', label: 'Staff: products, orders and enquiries' },
   ];
   readonly submitted = signal(false);
 

@@ -40,7 +40,7 @@ export interface OrderItem {
   code: string;
   name: string;
   quantity: number;
-  // Price per unit agreed with the customer; null for "ask for price" items not yet quoted.
+  // per unit; null until quoted
   price: number | null;
 }
 

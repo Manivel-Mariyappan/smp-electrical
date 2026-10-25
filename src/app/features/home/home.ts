@@ -37,7 +37,7 @@ export class Home {
   readonly brands = this.products.activeBrands;
   readonly services = computed(() => this.settings()?.services ?? []);
   readonly productCount = computed(() => this.products.published().length);
-  // Featured categories, or the departments when none are featured. The last tile is "View all".
+  // 11 + the "View all" tile = two full rows of 6
   readonly homeCategories = computed(() => {
     const featured = this.categories.featured();
     const list = featured.length ? featured : this.categories.groups().map((g) => g.group);

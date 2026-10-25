@@ -5,7 +5,7 @@ export interface ParsedOrder {
   ref: string;
   customerName: string;
   items: OrderItem[];
-  // Lines that looked like items but whose code isn't in the catalogue.
+  // item lines with a code we don't know
   unknown: string[];
 }
 
@@ -15,14 +15,13 @@ const ITEM_LINE = /^\s*\d+\.\s*(.+?)\s*\(([A-Za-z0-9-]+)\)\s*[x×]\s*(\d+)(?:\s*
 const SINGLE_ORDER =
   /order\s+(\d+)\s*[x×]\s*(.+?),\s*Code:\s*([A-Za-z0-9-]+)(?:\s*\(₹\s*([\d,]+)\s*each\))?/i;
 
-// Reads the order messages the website sends on WhatsApp (see enquiryMessages.order).
-// Prices come from the catalogue when the product is known, otherwise from the message.
+// Parses the WhatsApp messages built by enquiryMessages.product / .order.
+// Known products take the catalogue price, unknown ones the price in the message.
 export function parseOrderMessage(text: string, products: Product[]): ParsedOrder {
   const byCode = new Map(products.map((p) => [p.code.toUpperCase(), p]));
   const items: OrderItem[] = [];
   const unknown: string[] = [];
 
-  // The single-product message: "...order 3 x LED Bulb 9W, Code: SMP-LT-101 (₹99 each)."
   const single = SINGLE_ORDER.exec(text);
   if (single) {
     const [, qty, name, code, each] = single;

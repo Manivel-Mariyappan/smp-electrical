@@ -44,7 +44,7 @@ export class CategoryForm implements OnInit {
   readonly image = signal('');
   readonly submitted = signal(false);
 
-  // Only one level: a department can't go inside another one.
+  // one level only
   readonly parents = computed(() =>
     this.store.categories().filter((c) => !c.parentId && c.id !== this.category?.id),
   );
@@ -121,7 +121,7 @@ export class CategoryForm implements OnInit {
         : [...this.store.categories(), record],
     );
 
-    // Products store category slugs, so a renamed slug has to follow into them.
+    // products reference categories by slug
     const oldSlug = this.category?.slug;
     if (oldSlug && oldSlug !== record.slug) {
       this.store.saveDraft(

@@ -4,15 +4,13 @@ export interface CategoryOption {
   slug: string;
   name: string;
   group: string;
-  // The category's own slug plus, for a department, the slugs of its categories.
   slugs: string[];
 }
 
 const byOrder = (a: Category, b: Category) =>
   a.displayOrder - b.displayOrder || a.name.localeCompare(b.name);
 
-// Options for the ng-select drop-downs, grouped by department. With withDepartments the
-// departments themselves can be picked too ("All Electrical"), which suits a filter.
+// withDepartments adds an "All Electrical" style option per department (for filters)
 export function categoryOptions(categories: Category[], withDepartments = false): CategoryOption[] {
   const sorted = [...categories].sort(byOrder);
   const ids = new Set(sorted.map((c) => c.id));

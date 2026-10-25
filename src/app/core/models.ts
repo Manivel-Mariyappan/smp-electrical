@@ -90,8 +90,8 @@ export interface ShopSettings {
   services: ShopService[];
 }
 
-// A category with parentId null is a group (e.g. "Electrical"). Products are tagged with the
-// categories inside a group, and opening a group shows the products of all its categories.
+// parentId null = a department such as "Electrical". Products are tagged with the categories
+// inside it, not with the department itself.
 export interface Category {
   id: string;
   slug: string;
@@ -101,7 +101,7 @@ export interface Category {
   parentId: string | null;
   displayOrder: number;
   active: boolean;
-  // Featured: shown in the header row, on the home page and in the footer.
+  // "Featured" in the admin: header, home page and footer
   showInMenu: boolean;
   metaTitle: string;
   metaDescription: string;

@@ -5,8 +5,7 @@ import { LocalCollection } from './local-collection';
 const now = () => new Date().toISOString();
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
-// Local data for the screens that don't have an API yet (users, enquiries and orders).
-// Swap for HttpClient calls later.
+// localStorage stand-ins until the API exists
 @Injectable({ providedIn: 'root' })
 export class AdminDataService {
   readonly users = new LocalCollection<AdminUser>('smp.admin.users', () => [
